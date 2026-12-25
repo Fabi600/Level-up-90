@@ -2,168 +2,420 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <title>LEVEL UP 90</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>LEVEL UP 90</title>
 
-    body {
-      background: #080808;
-      color: #ffffff;
-      font-family: Arial, sans-serif;
-      padding: 24px;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    header {
-      text-align: center;
-      padding: 30px 0;
-    }
+body {
+  background: #080808;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
 
-    .logo {
-      color: #d4af37;
-      font-size: 34px;
-      font-weight: 900;
-      letter-spacing: 3px;
-    }
+header {
+  text-align: center;
+  padding: 25px 0;
+}
 
-    .tagline {
-      color: #aaa;
-      margin-top: 8px;
-      font-size: 12px;
-      letter-spacing: 2px;
-    }
+.logo {
+  color: #d4af37;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
 
-    .welcome {
-      margin: 25px 0;
-    }
+.tagline {
+  color: #999;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
 
-    .welcome h1 {
-      font-size: 27px;
-      margin-bottom: 10px;
-    }
+h1 {
+  font-size: 25px;
+  margin: 25px 0 10px;
+}
 
-    .welcome p {
-      color: #aaa;
-      line-height: 1.5;
-    }
+h2 {
+  font-size: 18px;
+  color: #d4af37;
+  margin-bottom: 15px;
+}
 
-    .progress {
-      background: #171717;
-      border: 1px solid #8b7023;
-      border-radius: 15px;
-      padding: 20px;
-      margin: 25px 0;
-    }
+p {
+  color: #aaa;
+  line-height: 1.5;
+}
 
-    .progress h2 {
-      color: #d4af37;
-      font-size: 16px;
-    }
+.card {
+  background: #151515;
+  border: 1px solid #383024;
+  border-radius: 15px;
+  padding: 18px;
+  margin: 20px 0;
+}
 
-    .score {
-      font-size: 38px;
-      font-weight: bold;
-      margin: 12px 0;
-    }
+.score {
+  font-size: 42px;
+  font-weight: bold;
+  color: #d4af37;
+  margin: 10px 0;
+}
 
-    .modules {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 20px;
-    }
+.bar {
+  background: #333;
+  height: 9px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 12px;
+}
 
-    .module {
-      background: #171717;
-      border: 1px solid #333;
-      border-radius: 12px;
-      padding: 20px 12px;
-      text-align: center;
-    }
+.fill {
+  background: #d4af37;
+  height: 100%;
+  width: 0%;
+  transition: .3s;
+}
 
-    .module span {
-      display: block;
-      font-size: 25px;
-      margin-bottom: 10px;
-    }
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin: 7px 0;
+  background: #222;
+  border: 1px solid #555;
+  border-radius: 8px;
+  color: white;
+  font-size: 15px;
+}
 
-    .module h3 {
-      color: #d4af37;
-      font-size: 14px;
-    }
+button {
+  background: #d4af37;
+  color: #080808;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+}
 
-    .footer {
-      text-align: center;
-      color: #777;
-      font-size: 11px;
-      margin-top: 40px;
-    }
-  </style>
+button:active {
+  opacity: .7;
+}
+
+.habit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #222;
+  padding: 13px;
+  margin: 9px 0;
+  border-radius: 9px;
+}
+
+.habit input {
+  width: 20px;
+  height: 20px;
+  accent-color: #d4af37;
+  margin: 0;
+}
+
+.habit.done span {
+  color: #888;
+  text-decoration: line-through;
+}
+
+.meal {
+  background: #222;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+
+.small {
+  font-size: 12px;
+  color: #999;
+}
+
+.modules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.module {
+  background: #171717;
+  border: 1px solid #383024;
+  border-radius: 12px;
+  padding: 18px 10px;
+  text-align: center;
+}
+
+.module span {
+  font-size: 25px;
+}
+
+.module h3 {
+  color: #d4af37;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+footer {
+  text-align: center;
+  margin: 35px 0 15px;
+  color: #777;
+  font-size: 11px;
+}
+</style>
 </head>
 
 <body>
-  <header>
-    <div class="logo">LEVEL UP 90</div>
-    <div class="tagline">BECOME BETTER EVERY DAY</div>
-  </header>
 
-  <section class="welcome">
-    <h1>Welcome to your journey.</h1>
-    <p>Your goals. Your habits. Your progress. Build a better version of yourself, one day at a time.</p>
-  </section>
+<header>
+  <div class="logo">LEVEL UP 90</div>
+  <div class="tagline">BECOME BETTER EVERY DAY</div>
+</header>
 
-  <section class="progress">
-    <h2>DAILY PROGRESS</h2>
-    <div class="score">0%</div>
-    <p>Your journey starts today.</p>
-  </section>
+<h1>Welcome to your journey.</h1>
+<p>Small steps. Consistent progress. A better tomorrow.</p>
 
+<section class="card">
+  <h2>YOUR DAILY PROGRESS</h2>
+  <div class="score" id="score">0%</div>
+  <p id="progressText">Your journey starts today.</p>
+  <div class="bar">
+    <div class="fill" id="progressBar"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>🔥 HABIT TRACKER</h2>
+  <div id="habitList"></div>
+
+  <input id="habitInput" placeholder="Enter a new habit">
+  <button onclick="addHabit()">+ Add Habit</button>
+</section>
+
+<section class="card">
+  <h2>🥗 NUTRITION TRACKER</h2>
+  <p>Record your meals and build balanced eating habits.</p>
+
+  <select id="mealType">
+    <option>Breakfast</option>
+    <option>Lunch</option>
+    <option>Dinner</option>
+    <option>Snack</option>
+  </select>
+
+  <input id="mealInput" placeholder="What did you eat?">
+  <button onclick="addMeal()">+ Record Meal</button>
+
+  <div id="mealList"></div>
+</section>
+
+<section class="card">
+  <h2>💧 WATER TRACKER</h2>
+  <p>Record each glass of water you drink.</p>
+
+  <div class="score">
+    <span id="waterCount">0</span>
+    <span style="font-size:16px">glasses</span>
+  </div>
+
+  <button onclick="addWater()">+ Add a glass</button>
+  <button onclick="removeWater()" style="background:#444;color:white">
+    Undo
+  </button>
+</section>
+
+<section>
   <h2>YOUR TOOLS</h2>
 
-  <section class="modules">
+  <div class="modules">
     <div class="module">
       <span>🎯</span>
       <h3>GOALS</h3>
     </div>
-    <div class="module">
-      <span>🔥</span>
-      <h3>HABITS</h3>
-    </div>
-    <div class="module">
-      <span>🥗</span>
-      <h3>NUTRITION</h3>
-    </div>
+
     <div class="module">
       <span>🤖</span>
       <h3>AI COACH</h3>
     </div>
+
     <div class="module">
       <span>📖</span>
       <h3>JOURNAL</h3>
     </div>
+
     <div class="module">
       <span>📚</span>
       <h3>STUDY TRACKER</h3>
     </div>
+
     <div class="module">
       <span>🏆</span>
       <h3>ACHIEVEMENTS</h3>
     </div>
+
     <div class="module">
       <span>👤</span>
       <h3>PROFILE</h3>
     </div>
-  </section>
-
-  <div class="footer">
-    LEVEL UP 90 · YOUR JOURNEY. YOUR PROGRESS. YOUR FUTURE.
   </div>
+</section>
+
+<footer>
+  LEVEL UP 90<br>
+  YOUR JOURNEY. YOUR PROGRESS. YOUR FUTURE.
+</footer>
+
+<script>
+const today = new Date().toLocaleDateString();
+
+function loadData() {
+  let data = JSON.parse(localStorage.getItem("levelUp90") || "{}");
+
+  if (data.date !== today) {
+    data = {
+      date: today,
+      habits: data.habits || [
+        {name:"Study and learn",done:false},
+        {name:"Exercise or move",done:false},
+        {name:"Read or journal",done:false},
+        {name:"Drink water",done:false}
+      ],
+      meals: [],
+      water: 0
+    };
+    saveData(data);
+  }
+
+  return data;
+}
+
+function saveData(data) {
+  localStorage.setItem("levelUp90", JSON.stringify(data));
+}
+
+function render() {
+  const data = loadData();
+
+  const habitList = document.getElementById("habitList");
+  habitList.innerHTML = "";
+
+  data.habits.forEach((habit,index) => {
+    const item = document.createElement("div");
+    item.className = "habit" + (habit.done ? " done" : "");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = habit.done;
+    checkbox.onchange = () => toggleHabit(index);
+
+    const name = document.createElement("span");
+    name.textContent = habit.name;
+    name.style.flex = "1";
+
+    item.appendChild(checkbox);
+    item.appendChild(name);
+    habitList.appendChild(item);
+  });
+
+  const mealList = document.getElementById("mealList");
+  mealList.innerHTML = "";
+
+  data.meals.forEach(meal => {
+    const item = document.createElement("div");
+    item.className = "meal";
+    item.textContent = meal.type + ": " + meal.name;
+    mealList.appendChild(item);
+  });
+
+  document.getElementById("waterCount").textContent = data.water;
+
+  updateProgress(data);
+}
+
+function addHabit() {
+  const input = document.getElementById("habitInput");
+  const name = input.value.trim();
+
+  if (!name) return;
+
+  const data = loadData();
+  data.habits.push({name:name,done:false});
+
+  saveData(data);
+  input.value = "";
+  render();
+}
+
+function toggleHabit(index) {
+  const data = loadData();
+  data.habits[index].done = !data.habits[index].done;
+  saveData(data);
+  render();
+}
+
+function addMeal() {
+  const input = document.getElementById("mealInput");
+  const name = input.value.trim();
+
+  if (!name) return;
+
+  const data = loadData();
+
+  data.meals.push({
+    type:document.getElementById("mealType").value,
+    name:name
+  });
+
+  saveData(data);
+  input.value = "";
+  render();
+}
+
+function addWater() {
+  const data = loadData();
+  data.water++;
+  saveData(data);
+  render();
+}
+
+function removeWater() {
+  const data = loadData();
+  data.water = Math.max(0,data.water-1);
+  saveData(data);
+  render();
+}
+
+function updateProgress(data) {
+  const total = data.habits.length;
+  const completed = data.habits.filter(h => h.done).length;
+
+  const percentage = total
+    ? Math.round((completed / total) * 100)
+    : 0;
+
+  document.getElementById("score").textContent = percentage + "%";
+  document.getElementById("progressBar").style.width = percentage + "%";
+
+  document.getElementById("progressText").textContent =
+    completed + " of " + total + " habits completed today.";
+}
+
+render();
+</script>
+
 </body>
 </html>
-
