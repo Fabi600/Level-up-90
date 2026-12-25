@@ -532,8 +532,10 @@ function renderJournal() {
 
   entries.forEach((entry) => {
     const item = document.createElement("div");
-    item.className = "habit";
-
+    item.className = "journal-entry";
+item.style.display = "block";
+item.style.padding = "15px";
+item.style.marginTop = "12px";
     const heading = document.createElement("h3");
     heading.textContent = entry.title;
 
