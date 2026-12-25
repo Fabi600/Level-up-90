@@ -425,6 +425,51 @@ function updateProgress(data) {
     completed + " of " + total + " habits completed today.";
 }
 
+function addGoal() {
+  const input = document.getElementById("goalInput");
+  const name = input.value.trim();
+
+  if (!name) return;
+
+  const data = loadData();
+  if (!data.goals) data.goals = [];
+
+  data.goals.push({name: name, done: false});
+
+  saveData(data);
+  input.value = "";
+  render();
+}
+
+function renderGoals(data) {
+  const list = document.getElementById("goalList");
+  list.innerHTML = "";
+
+  (data.goals || []).forEach((goal, index) => {
+    const item = document.createElement("div");
+    item.className = "habit";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = goal.done;
+
+    checkbox.onchange = () => {
+      const updated = loadData();
+      updated.goals[index].done = checkbox.checked;
+      saveData(updated);
+      render();
+    };
+
+    const name = document.createElement("span");
+    name.textContent = goal.name;
+    name.style.flex = "1";
+
+    item.appendChild(checkbox);
+    item.appendChild(name);
+    list.appendChild(item);
+  });
+      }
+    
 render();
 </script>
 
