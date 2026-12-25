@@ -446,18 +446,17 @@ function renderGoals(data) {
   const list = document.getElementById("goalList");
   list.innerHTML = "";
 
-  (data.goals || []).forEach((goal, index) => {
+  (data.goals || []).forEach((goal) => {
     const item = document.createElement("div");
-    item.className = "habit";
+    item.className = "habit" + (goal.done ? " done" : "");
 
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
-    checkbox.checked = goal.done;
+    checkbox.checked = Boolean(goal.done);
 
     checkbox.onchange = () => {
-      const updated = loadData();
-      updated.goals[index].done = checkbox.checked;
-      saveData(updated);
+      goal.done = checkbox.checked;
+      saveData(data);
       render();
     };
 
@@ -469,8 +468,8 @@ function renderGoals(data) {
     item.appendChild(name);
     list.appendChild(item);
   });
-      }
-    
+}
+  
 render();
 </script>
 
