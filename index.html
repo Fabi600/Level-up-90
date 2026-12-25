@@ -286,6 +286,32 @@ footer {
 
   <div id="journalList"></div>
   </section>
+  
+  <section class="card" id="studySection" style="display:none;">
+  <h2>📚 STUDY TRACKER</h2>
+  <p>Track your learning and celebrate every study session.</p>
+
+  <input id="studySubject" placeholder="Subject (e.g. Mathematics)" />
+
+  <input
+    id="studyMinutes"
+    type="number"
+    min="1"
+    placeholder="Study duration in minutes"
+  />
+
+  <textarea
+    id="studyNotes"
+    placeholder="What did you learn? (Optional)"
+    rows="3"
+  ></textarea>
+
+  <button onclick="saveStudySession()">Save Study Session</button>
+
+  <h3>MY STUDY HISTORY</h3>
+  <p id="studyTotal">Total study time: 0 minutes</p>
+  <div id="studyList"></div>
+</section>
 <section>
   <h2>YOUR TOOLS</h2>
 
