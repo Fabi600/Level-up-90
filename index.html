@@ -595,6 +595,83 @@ item.style.marginTop = "12px";
     list.appendChild(item);
   });
     }
+  function openStudyTracker() {
+  const section = document.getElementById("studySection");
+
+  section.style.display = "block";
+  renderStudySessions();
+  section.scrollIntoView({ behavior: "smooth" });
+}
+
+function saveStudySession() {
+  const subject = document.getElementById("studySubject").value.trim();
+  const minutes = Number(document.getElementById("studyMinutes").value);
+  const notes = document.getElementById("studyNotes").value.trim();
+
+  if (!subject || !Number.isFinite(minutes) || minutes < 1) {
+    alert("Please enter a subject and valid study duration.");
+    return;
+  }
+
+  const sessions = JSON.parse(
+    localStorage.getItem("levelUp90Study") || "[]"
+  );
+
+  sessions.unshift({
+    subject: subject,
+    minutes: minutes,
+    notes: notes,
+    date: new Date().toLocaleDateString()
+  });
+
+  localStorage.setItem("levelUp90Study", JSON.stringify(sessions));
+
+  document.getElementById("studySubject").value = "";
+  document.getElementById("studyMinutes").value = "";
+  document.getElementById("studyNotes").value = "";
+
+  renderStudySessions();
+}
+
+function renderStudySessions() {
+  const list = document.getElementById("studyList");
+  const total = document.getElementById("studyTotal");
+
+  const sessions = JSON.parse(
+    localStorage.getItem("levelUp90Study") || "[]"
+  );
+
+  list.innerHTML = "";
+
+  const totalMinutes = sessions.reduce(
+    (sum, session) => sum + Number(session.minutes || 0),
+    0
+  );
+
+  total.textContent = "Total study time: " + totalMinutes + " minutes";
+
+  sessions.forEach((session) => {
+    const item = document.createElement("div");
+    item.className = "journal-entry";
+    item.style.padding = "15px";
+    item.style.marginTop = "12px";
+
+    const heading = document.createElement("h3");
+    heading.textContent = session.subject;
+
+    const date = document.createElement("small");
+    date.textContent = session.date;
+
+    const duration = document.createElement("p");
+    duration.textContent = session.minutes + " minutes";
+
+    const notes = document.createElement("p");
+    notes.textContent = session.notes || "No notes added.";
+
+    item.append(heading, date, duration, notes);
+    list.appendChild(item);
+  });
+    }
 </script>
 
 </body>
