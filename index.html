@@ -491,6 +491,65 @@ function renderGoals(data) {
 }
   
 render();
+  function openJournal() {
+  const section = document.getElementById("journalSection");
+
+  section.style.display = "block";
+  renderJournal();
+  section.scrollIntoView({ behavior: "smooth" });
+}
+
+function saveJournalEntry() {
+  const title = document.getElementById("journalTitle").value.trim();
+  const content = document.getElementById("journalText").value.trim();
+
+  if (!title || !content) {
+    alert("Please enter a title and your reflection.");
+    return;
+  }
+
+  const entries = JSON.parse(localStorage.getItem("levelUp90Journal") || "[]");
+
+  entries.unshift({
+    title: title,
+    content: content,
+    date: new Date().toLocaleDateString()
+  });
+
+  localStorage.setItem("levelUp90Journal", JSON.stringify(entries));
+
+  document.getElementById("journalTitle").value = "";
+  document.getElementById("journalText").value = "";
+
+  renderJournal();
+}
+
+function renderJournal() {
+  const list = document.getElementById("journalList");
+  const entries = JSON.parse(localStorage.getItem("levelUp90Journal") || "[]");
+
+  list.innerHTML = "";
+
+  entries.forEach((entry) => {
+    const item = document.createElement("div");
+    item.className = "habit";
+
+    const heading = document.createElement("h3");
+    heading.textContent = entry.title;
+
+    const date = document.createElement("small");
+    date.textContent = entry.date;
+
+    const text = document.createElement("p");
+    text.textContent = entry.content;
+
+    item.appendChild(heading);
+    item.appendChild(date);
+    item.appendChild(text);
+
+    list.appendChild(item);
+  });
+    }
 </script>
 
 </body>
