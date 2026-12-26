@@ -510,6 +510,7 @@ function toggleHabit(index) {
   data.habits[index].done = !data.habits[index].done;
   saveData(data);
   render();
+  updateAchievements();
 }
 
 function addMeal() {
