@@ -731,7 +731,10 @@ function renderStudySessions() {
   userMessage.style.padding = "12px";
   userMessage.style.marginTop = "10px";
   userMessage.textContent = "You: " + message;
-
+chatHistory.push({
+  role: "user",
+  content: message
+});
   messages.appendChild(userMessage);
 
   input.value = "";
