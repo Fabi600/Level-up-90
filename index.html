@@ -716,6 +716,7 @@ function renderStudySessions() {
   function sendAIMessage() {
   const input = document.getElementById("aiMessage");
   const messages = document.getElementById("chatMessages");
+  const typing = document.getElementById("typingIndicator");
 
   const message = input.value.trim();
 
@@ -732,18 +733,23 @@ function renderStudySessions() {
 
   messages.appendChild(userMessage);
 
-  const reply = document.createElement("div");
-  reply.className = "journal-entry";
-  reply.style.padding = "12px";
-  reply.style.marginTop = "10px";
-
-  reply.textContent =
-    "LEVEL UP Coach: Thanks for sharing! Set one small goal today, take action, and keep building discipline. Every step counts.";
-
-  messages.appendChild(reply);
-
   input.value = "";
-}
+  typing.style.display = "block";
+
+  setTimeout(() => {
+    typing.style.display = "none";
+
+    const reply = document.createElement("div");
+    reply.className = "journal-entry";
+    reply.style.padding = "12px";
+    reply.style.marginTop = "10px";
+
+    reply.textContent =
+      "LEVEL UP Coach: Every great achievement begins with one small step. Stay focused and keep learning!";
+
+    messages.appendChild(reply);
+  }, 1500);
+  }
 </script>
 
 </body>
