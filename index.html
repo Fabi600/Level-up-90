@@ -759,8 +759,23 @@ if (lastUserMessage && (
   question.includes("explain more") ||
   question.includes("why")
 )) {
-  reply.textContent = "LEVEL UP Coach: You previously mentioned '" + lastUserMessage.content + "'. Let's explore that topic further. What would you like to understand?";
+  const previousTopic = lastUserMessage.content.toLowerCase();
+
+if (previousTopic.includes("study") || previousTopic.includes("school")) {
+  reply.textContent = "LEVEL UP Coach: Try studying for 25 minutes, take a short break, then test yourself on what you learned. Repeat this regularly!";
 }
+else if (previousTopic.includes("discipline")) {
+  reply.textContent = "LEVEL UP Coach: Choose one task, set a deadline and finish it before moving to the next. Build consistency one day at a time!";
+}
+else if (previousTopic.includes("goal") || previousTopic.includes("success")) {
+  reply.textContent = "LEVEL UP Coach: Break your big goal into three smaller actions. Choose one action to complete today!";
+}
+else if (previousTopic.includes("stress") || previousTopic.includes("sad")) {
+  reply.textContent = "LEVEL UP Coach: Take things one step at a time. Give yourself a break and consider talking to someone you trust.";
+}
+else {
+  reply.textContent = "LEVEL UP Coach: Let's build on your previous question: " + lastUserMessage.content + ". Start with one small practical action today!";
+};
 else if (question.includes("study") || question.includes("school")) {
   reply.textContent = "LEVEL UP Coach: Create a small study goal, remove distractions and focus on one subject at a time. You've got this!";
 }
