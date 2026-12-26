@@ -731,12 +731,12 @@ function renderStudySessions() {
   userMessage.style.padding = "12px";
   userMessage.style.marginTop = "10px";
   userMessage.textContent = "You: " + message;
+
+  messages.appendChild(userMessage);
 chatHistory.push({
   role: "user",
   content: message
 });
-  messages.appendChild(userMessage);
-
   input.value = "";
   typing.style.display = "block";
 
