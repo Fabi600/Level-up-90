@@ -713,6 +713,7 @@ function renderStudySessions() {
   section.style.display = "block";
   section.scrollIntoView({ behavior: "smooth" });
      }
+  let chatHistory = [];
   function sendAIMessage() {
   const input = document.getElementById("aiMessage");
   const messages = document.getElementById("chatMessages");
