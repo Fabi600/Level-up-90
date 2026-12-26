@@ -754,9 +754,14 @@ chatHistory.push({
   .pop();
     const question = message.toLowerCase();
 
-if (question.includes("study") || question.includes("school")) {
-  reply.textContent = "LEVEL UP Coach: Create a small study goal, remove distractions and focus on one subject at a time. You've got this!";
+if (lastUserMessage && (
+  question.includes("tell me more") ||
+  question.includes("explain more") ||
+  question.includes("why")
+)) {
+  reply.textContent = "LEVEL UP Coach: You previously mentioned '" + lastUserMessage.content + "'. Let's explore that topic further. What would you like to understand?";
 }
+else if (question.includes("study") || question.includes("school")) {
 else if (question.includes("discipline") || question.includes("lazy")) {
   reply.textContent = "LEVEL UP Coach: Discipline means doing what you planned, even when motivation is low. Start with one small task today!";
 }
