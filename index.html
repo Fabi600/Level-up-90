@@ -713,8 +713,10 @@ function renderStudySessions() {
   section.style.display = "block";
   section.scrollIntoView({ behavior: "smooth" });
      }
-  let chatHistory = [];
-  function sendAIMessage() {
+  
+let chatHistory = [];
+
+function sendAIMessage() {
   const input = document.getElementById("aiMessage");
   const messages = document.getElementById("chatMessages");
   const typing = document.getElementById("typingIndicator");
@@ -733,10 +735,12 @@ function renderStudySessions() {
   userMessage.textContent = "You: " + message;
 
   messages.appendChild(userMessage);
-chatHistory.push({
-  role: "user",
-  content: message
-});
+
+  chatHistory.push({
+    role: "user",
+    content: message
+  });
+
   input.value = "";
   typing.style.display = "block";
 
@@ -750,69 +754,74 @@ chatHistory.push({
 
     const previousMessages = chatHistory.slice(-6);
     const lastUserMessage = previousMessages
-  .filter(item => item.role === "user" && item.content !== message)
-  .pop();
+      .filter(item => item.role === "user" && item.content !== message)
+      .pop();
+
     const question = message.toLowerCase();
 
-if (lastUserMessage && (
-  question.includes("tell me more") ||
-  question.includes("explain more") ||
-  question.includes("why")
-)) {
-  const previousTopic = lastUserMessage.content.toLowerCase();
+    if (lastUserMessage && (
+      question.includes("tell me more") ||
+      question.includes("explain more") ||
+      question.includes("why")
+    )) {
+      const previousTopic = lastUserMessage.content.toLowerCase();
 
-if (previousTopic.includes("study") || previousTopic.includes("school")) {
-  reply.textContent = "LEVEL UP Coach: Try studying for 25 minutes, take a short break, then test yourself on what you learned. Repeat this regularly!";
-}
-else if (previousTopic.includes("discipline")) {
-  reply.textContent = "LEVEL UP Coach: Choose one task, set a deadline and finish it before moving to the next. Build consistency one day at a time!";
-}
-else if (previousTopic.includes("goal") || previousTopic.includes("success")) {
-  reply.textContent = "LEVEL UP Coach: Break your big goal into three smaller actions. Choose one action to complete today!";
-}
-else if (previousTopic.includes("stress") || previousTopic.includes("sad")) {
-  reply.textContent = "LEVEL UP Coach: Take things one step at a time. Give yourself a break and consider talking to someone you trust.";
-}
-else {
-  reply.textContent = "LEVEL UP Coach: Let's build on your previous question: " + lastUserMessage.content + ". Start with one small practical action today!";
-};
-else if (question.includes("study") || question.includes("school")) {
-  reply.textContent = "LEVEL UP Coach: Create a small study goal, remove distractions and focus on one subject at a time. You've got this!";
-}
-else if (question.includes("discipline") || question.includes("lazy")) {
-  reply.textContent = "LEVEL UP Coach: Discipline means doing what you planned, even when motivation is low. Start with one small task today!";
-}
-else if (question.includes("goal") || question.includes("success")) {
-  reply.textContent = "LEVEL UP Coach: Big goals are achieved through small daily actions. Choose one step and take action today!";
-}
-else if (question.includes("exercise") || question.includes("workout")) {
-  reply.textContent = "LEVEL UP Coach: Stay active, practise safely and give your body enough time to rest and recover!";
-}
-  else if (question.includes("stress") || question.includes("sad")) {
-  reply.textContent = "LEVEL UP Coach: Take a moment to breathe. You don't have to solve everything at once. Start with one manageable step.";
-}
-else if (question.includes("motivation")) {
-  reply.textContent = "LEVEL UP Coach: Motivation comes and goes. Build small habits that help you keep going even on difficult days!";
-}
-else if (question.includes("time") || question.includes("manage")) {
-  reply.textContent = "LEVEL UP Coach: Plan your day, choose your three most important tasks and give each task a time slot.";
-}
-else if (question.includes("learn") || question.includes("skill")) {
-  reply.textContent = "LEVEL UP Coach: Choose one skill, practise it regularly and track what you learn. Progress takes patience!";
-}
-else if (question.includes("faith") || question.includes("god")) {
-  reply.textContent = "LEVEL UP Coach: Make time for prayer, reflect on your values and let your faith guide your daily actions.";
-  }
-else {
-  reply.textContent = "LEVEL UP Coach: Every great achievement begins with one small step. Stay focused and keep learning!";
+      if (previousTopic.includes("study") || previousTopic.includes("school")) {
+        reply.textContent = "LEVEL UP Coach: Try studying for 25 minutes, take a short break, then test yourself on what you learned. Repeat this regularly!";
+      }
+      else if (previousTopic.includes("discipline")) {
+        reply.textContent = "LEVEL UP Coach: Choose one task, set a deadline and finish it before moving to the next. Build consistency one day at a time!";
+      }
+      else if (previousTopic.includes("goal") || previousTopic.includes("success")) {
+        reply.textContent = "LEVEL UP Coach: Break your big goal into three smaller actions. Choose one action to complete today!";
+      }
+      else if (previousTopic.includes("stress") || previousTopic.includes("sad")) {
+        reply.textContent = "LEVEL UP Coach: Take things one step at a time. Give yourself a break and consider talking to someone you trust.";
+      }
+      else {
+        reply.textContent = "LEVEL UP Coach: Let's build on your previous question: " + lastUserMessage.content + ". Start with one small practical action today!";
+      }
     }
+    else if (question.includes("study") || question.includes("school")) {
+      reply.textContent = "LEVEL UP Coach: Create a small study goal, remove distractions and focus on one subject at a time. You've got this!";
+    }
+    else if (question.includes("discipline") || question.includes("lazy")) {
+      reply.textContent = "LEVEL UP Coach: Discipline means doing what you planned, even when motivation is low. Start with one small task today!";
+    }
+    else if (question.includes("goal") || question.includes("success")) {
+      reply.textContent = "LEVEL UP Coach: Big goals are achieved through small daily actions. Choose one step and take action today!";
+    }
+    else if (question.includes("exercise") || question.includes("workout")) {
+      reply.textContent = "LEVEL UP Coach: Stay active, practise safely and give your body enough time to rest and recover!";
+    }
+    else if (question.includes("stress") || question.includes("sad")) {
+      reply.textContent = "LEVEL UP Coach: Take a moment to breathe. You don't have to solve everything at once. Start with one manageable step.";
+    }
+    else if (question.includes("motivation")) {
+      reply.textContent = "LEVEL UP Coach: Motivation comes and goes. Build small habits that help you keep going even on difficult days!";
+    }
+    else if (question.includes("time") || question.includes("manage")) {
+      reply.textContent = "LEVEL UP Coach: Plan your day, choose your three most important tasks and give each task a time slot.";
+    }
+    else if (question.includes("learn") || question.includes("skill")) {
+      reply.textContent = "LEVEL UP Coach: Choose one skill, practise it regularly and track what you learn. Progress takes patience!";
+    }
+    else if (question.includes("faith") || question.includes("god")) {
+      reply.textContent = "LEVEL UP Coach: Make time for prayer, reflect on your values and let your faith guide your daily actions!";
+    }
+    else {
+      reply.textContent = "LEVEL UP Coach: Every great achievement begins with one small step. Stay focused and keep learning!";
+    }
+
     chatHistory.push({
-  role: "assistant",
-  content: reply.textContent
-});
+      role: "assistant",
+      content: reply.textContent
+    });
+
     messages.appendChild(reply);
   }, 1500);
   }
+    
 </script>
 
 </body>
