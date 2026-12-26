@@ -748,6 +748,7 @@ chatHistory.push({
     reply.style.padding = "12px";
     reply.style.marginTop = "10px";
 
+    const previousMessages = chatHistory.slice(-6);
     const question = message.toLowerCase();
 
 if (question.includes("study") || question.includes("school")) {
