@@ -749,6 +749,9 @@ chatHistory.push({
     reply.style.marginTop = "10px";
 
     const previousMessages = chatHistory.slice(-6);
+    const lastUserMessage = previousMessages
+  .filter(item => item.role === "user" && item.content !== message)
+  .pop();
     const question = message.toLowerCase();
 
 if (question.includes("study") || question.includes("school")) {
