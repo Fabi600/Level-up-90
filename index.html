@@ -707,8 +707,39 @@ function renderStudySessions() {
   const section = document.getElementById("aiCoachSection");
 
   section.style.display = "block";
-  section.scrollIntoView({ behavior: "smooth" });
+  .scrollIntoView({ behavior: "smooth" });
   }
+  function sendAIMessage() {
+  const input = document.getElementById("aiMessage");
+  const messages = document.getElementById("chatMessages");
+
+  const message = input.value.trim();
+
+  if (!message) {
+    alert("Please enter a message.");
+    return;
+  }
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "journal-entry";
+  userMessage.style.padding = "12px";
+  userMessage.style.marginTop = "10px";
+  userMessage.textContent = "You: " + message;
+
+  messages.appendChild(userMessage);
+
+  const reply = document.createElement("div");
+  reply.className = "journal-entry";
+  reply.style.padding = "12px";
+  reply.style.marginTop = "10px";
+
+  reply.textContent =
+    "LEVEL UP Coach: Thanks for sharing! Set one small goal today, take action, and keep building discipline. Every step counts.";
+
+  messages.appendChild(reply);
+
+  input.value = "";
+}
 </script>
 
 </body>
