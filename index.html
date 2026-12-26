@@ -707,6 +707,12 @@ function renderStudySessions() {
     list.appendChild(item);
   });
     }
+  function openAchievements() {
+  const section = document.getElementById("achievementsSection");
+
+  section.style.display = "block";
+  section.scrollIntoView({ behavior: "smooth" });
+  }
   function openAICoach() {
   const section = document.getElementById("aiCoachSection");
 
