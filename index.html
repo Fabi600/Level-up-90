@@ -780,6 +780,10 @@ else if (question.includes("faith") || question.includes("god")) {
 else {
   reply.textContent = "LEVEL UP Coach: Every great achievement begins with one small step. Stay focused and keep learning!";
     }
+    chatHistory.push({
+  role: "assistant",
+  content: reply.textContent
+});
     messages.appendChild(reply);
   }, 1500);
   }
