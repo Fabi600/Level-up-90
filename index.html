@@ -744,9 +744,23 @@ function renderStudySessions() {
     reply.style.padding = "12px";
     reply.style.marginTop = "10px";
 
-    reply.textContent =
-      "LEVEL UP Coach: Every great achievement begins with one small step. Stay focused and keep learning!";
+    const question = message.toLowerCase();
 
+if (question.includes("study") || question.includes("school")) {
+  reply.textContent = "LEVEL UP Coach: Create a small study goal, remove distractions and focus on one subject at a time. You've got this!";
+}
+else if (question.includes("discipline") || question.includes("lazy")) {
+  reply.textContent = "LEVEL UP Coach: Discipline means doing what you planned, even when motivation is low. Start with one small task today!";
+}
+else if (question.includes("goal") || question.includes("success")) {
+  reply.textContent = "LEVEL UP Coach: Big goals are achieved through small daily actions. Choose one step and take action today!";
+}
+else if (question.includes("exercise") || question.includes("workout")) {
+  reply.textContent = "LEVEL UP Coach: Stay active, practise safely and give your body enough time to rest and recover!";
+}
+else {
+  reply.textContent = "LEVEL UP Coach: Every great achievement begins with one small step. Stay focused and keep learning!";
+    }
     messages.appendChild(reply);
   }, 1500);
   }
