@@ -742,6 +742,20 @@ function renderStudySessions() {
     list.appendChild(item);
   });
     }
+  function updateAchievements() {
+  const data = JSON.parse(localStorage.getItem("levelUp90") || "{}");
+
+  const completedHabits = (data.habits || [])
+    .filter(habit => habit.done).length;
+
+  const badge = document.getElementById("firstStepBadge");
+
+  if (completedHabits >= 1) {
+    badge.textContent = "🏅 Unlocked!";
+  } else {
+    badge.textContent = "🔒 Locked";
+  }
+  }
   function openAchievements() {
   const section = document.getElementById("achievementsSection");
 
