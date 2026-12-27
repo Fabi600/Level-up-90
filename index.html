@@ -721,8 +721,9 @@ function saveStudySession() {
   document.getElementById("studyNotes").value = "";
 
   renderStudySessions();
-}
-
+  updateAchievements();
+  }
+  
 function renderStudySessions() {
   const list = document.getElementById("studyList");
   const total = document.getElementById("studyTotal");
