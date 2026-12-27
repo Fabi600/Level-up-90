@@ -769,7 +769,17 @@ function renderStudySessions() {
     .filter(habit => habit.done).length;
 
   const badge = document.getElementById("firstStepBadge");
+const consistencyBadge = document.getElementById("consistencyBadge");
 
+const habitDays = JSON.parse(
+  localStorage.getItem("levelUp90HabitDays") || "[]"
+);
+
+if (habitDays.length >= 3) {
+  consistencyBadge.textContent = "🏅 Unlocked!";
+} else {
+  consistencyBadge.textContent = "🔒 Locked";
+    }
   if (completedHabits >= 1) {
     badge.textContent = "🏅 Unlocked!";
   } else {
