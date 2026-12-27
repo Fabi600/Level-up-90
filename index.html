@@ -762,30 +762,35 @@ function renderStudySessions() {
     list.appendChild(item);
   });
     }
+
   function updateAchievements() {
-  const data = JSON.parse(localStorage.getItem("levelUp90") || "{}");
+  const data = JSON.parse(
+    localStorage.getItem("levelUp90") || "{}"
+  );
 
   const completedHabits = (data.habits || [])
     .filter(habit => habit.done).length;
 
   const badge = document.getElementById("firstStepBadge");
-const consistencyBadge = document.getElementById("consistencyBadge");
+  const consistencyBadge = document.getElementById("consistencyBadge");
 
-const habitDays = JSON.parse(
-  localStorage.getItem("levelUp90HabitDays") || "[]"
-);
+  const habitDays = JSON.parse(
+    localStorage.getItem("levelUp90HabitDays") || "[]"
+  );
 
-if (habitDays.length >= 3) {
-  consistencyBadge.textContent = "🏅 Unlocked!";
-} else {
-  consistencyBadge.textContent = "🔒 Locked";
-    }
-  if (completedHabits >= 1) {
-    badge.textContent = "🏅 Unlocked!";
-  } else {
-    badge.textContent = "🔒 Locked";
+  if (badge) {
+    badge.textContent = completedHabits >= 1
+      ? "🏅 Unlocked!"
+      : "🔒 Locked";
   }
+
+  if (consistencyBadge) {
+    consistencyBadge.textContent = habitDays.length >= 3
+      ? "🏅 Unlocked!"
+      : "🔒 Locked";
   }
+      }
+  
   function openAchievements() {
     updateAchievements();
   const section = document.getElementById("achievementsSection");
