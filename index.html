@@ -955,6 +955,25 @@ function closeLeaderboard() {
   document.getElementById("leaderboardSection").style.display = "none";
   document.getElementById("achievementsSection").style.display = "block";
     }
+  function renderLeaderboard() {
+  const players = [
+    { name: "LEVEL UP KING", points: 950 },
+    { name: "DISCIPLINE MASTER", points: 820 },
+    { name: "FOCUS LEGEND", points: 700 },
+    { name: "YOU", points: 0 }
+  ];
+
+  players.sort((a, b) => b.points - a.points);
+
+  const list = document.getElementById("leaderboardList");
+
+  list.innerHTML = players.map((player, index) => `
+    <div class="module">
+      <h3>#${index + 1} ${player.name}</h3>
+      <p>${player.points} XP</p>
+    </div>
+  `).join("");
+      }
   
 </script>
 
