@@ -989,6 +989,21 @@ function renderLeaderboard() {
     const yourLevel = Math.floor(yourXP / 100) + 1;
 const xpForNextLevel = yourLevel * 100;
 const xpProgress = yourXP % 100;
+  let yourRank = "";
+
+if (yourLevel <= 2) {
+  yourRank = "BEGINNER";
+} else if (yourLevel <= 4) {
+  yourRank = "RISING STAR";
+} else if (yourLevel <= 7) {
+  yourRank = "DISCIPLINED";
+} else if (yourLevel <= 10) {
+  yourRank = "ELITE";
+} else if (yourLevel <= 15) {
+  yourRank = "LEGEND";
+} else {
+  yourRank = "LEVEL UP MASTER";
+  }
 
   const players = [
     { name: "LEVEL UP KING", points: 950 },
