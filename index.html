@@ -944,6 +944,17 @@ function sendAIMessage() {
     messages.appendChild(reply);
   }, 1500);
   }
+  function openLeaderboard() {
+  document.getElementById("achievementsSection").style.display = "none";
+  document.getElementById("leaderboardSection").style.display = "block";
+
+  renderLeaderboard();
+}
+
+function closeLeaderboard() {
+  document.getElementById("leaderboardSection").style.display = "none";
+  document.getElementById("achievementsSection").style.display = "block";
+    }
   
 </script>
 
