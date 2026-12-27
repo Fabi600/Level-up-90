@@ -524,6 +524,9 @@ function addHabit() {
 function toggleHabit(index) {
   const data = loadData();
   data.habits[index].done = !data.habits[index].done;
+  if (data.habits[index].done) {
+  recordHabitDay();
+  }
   saveData(data);
   render();
   updateAchievements();
