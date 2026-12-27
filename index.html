@@ -422,9 +422,25 @@ footer {
   </div>
 </section>
     
-  
 <script>
 const today = new Date().toLocaleDateString();
+
+  function recordHabitDay() {
+  const todayDate = new Date().toLocaleDateString();
+
+  let days = JSON.parse(
+    localStorage.getItem("levelUp90HabitDays") || "[]"
+  );
+
+  if (!days.includes(todayDate)) {
+    days.push(todayDate);
+  }
+
+  localStorage.setItem(
+    "levelUp90HabitDays",
+    JSON.stringify(days)
+  );
+  }
 
 function loadData() {
   let data = JSON.parse(localStorage.getItem("levelUp90") || "{}");
