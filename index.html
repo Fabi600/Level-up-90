@@ -1001,14 +1001,29 @@ const xpProgress = yourXP % 100;
 
   const list = document.getElementById("leaderboardList");
 
-  list.innerHTML = players.map((player, index) => `
-    <div class="module">
-      <h3>#${index + 1} ${player.name}</h3>
-      <p>${player.points} XP</p>
-    </div>
-  `).join("");
-}
   
+list.innerHTML = `
+  <div class="module">
+    <h3>👑 YOUR LEVEL: ${yourLevel}</h3>
+    <h2>${yourXP} XP</h2>
+    <p>${xpProgress} / 100 XP to next level</p>
+
+    <div style="background:#333;border-radius:20px;height:12px;">
+      <div style="
+        background:#d4af37;
+        width:${xpProgress}%;
+        height:12px;
+        border-radius:20px;
+      "></div>
+    </div>
+  </div>
+` + players.map((player, index) => `
+  <div class="module">
+    <h3>#${index + 1} ${player.name}</h3>
+    <p>${player.points} XP</p>
+  </div>
+`).join("");
+}
   
 </script>
 
