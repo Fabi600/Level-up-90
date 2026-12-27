@@ -965,12 +965,33 @@ function closeLeaderboard() {
   document.getElementById("leaderboardSection").style.display = "none";
   document.getElementById("achievementsSection").style.display = "block";
     }
-  function renderLeaderboard() {
+  
+function renderLeaderboard() {
+  const habitDays = JSON.parse(
+    localStorage.getItem("levelUp90HabitDays") || "[]"
+  );
+
+  const studySessions = JSON.parse(
+    localStorage.getItem("levelUp90Study") || "[]"
+  );
+
+  const data = JSON.parse(
+    localStorage.getItem("levelUp90") || "{}"
+  );
+
+  const completedGoals = (data.goals || [])
+    .filter(goal => goal.done).length;
+
+  const yourXP =
+    (habitDays.length * 10) +
+    (studySessions.length * 20) +
+    (completedGoals * 30);
+
   const players = [
     { name: "LEVEL UP KING", points: 950 },
     { name: "DISCIPLINE MASTER", points: 820 },
     { name: "FOCUS LEGEND", points: 700 },
-    { name: "YOU", points: 0 }
+    { name: "YOU", points: yourXP }
   ];
 
   players.sort((a, b) => b.points - a.points);
@@ -983,7 +1004,8 @@ function closeLeaderboard() {
       <p>${player.points} XP</p>
     </div>
   `).join("");
-      }
+}
+  
   
 </script>
 
