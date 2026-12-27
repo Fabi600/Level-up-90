@@ -774,7 +774,17 @@ function renderStudySessions() {
 
   const badge = document.getElementById("firstStepBadge");
   const consistencyBadge = document.getElementById("consistencyBadge");
+  const scholarBadge = document.getElementById("scholarBadge");
 
+const studySessions = JSON.parse(
+  localStorage.getItem("levelUp90Study") || "[]"
+);
+
+if (scholarBadge) {
+  scholarBadge.textContent = studySessions.length >= 5
+    ? "🏅 Unlocked!"
+    : "🔒 Locked";
+  }
   const habitDays = JSON.parse(
     localStorage.getItem("levelUp90HabitDays") || "[]"
   );
