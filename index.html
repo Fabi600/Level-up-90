@@ -460,7 +460,7 @@ goals: data.goals || []
     };
     saveData(data);
   }
-
+data.water = Number(data.water) || 0;
   return data;
 }
 
