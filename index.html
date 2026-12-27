@@ -982,10 +982,15 @@ function renderLeaderboard() {
   const completedGoals = (data.goals || [])
     .filter(goal => goal.done).length;
 
-  const yourXP =
-    (habitDays.length * 10) +
-    (studySessions.length * 20) +
-    (completedGoals * 30);
+  const dailyRewards = JSON.parse(
+  localStorage.getItem("levelUp90DailyRewards") || "[]"
+);
+
+const yourXP =
+  (habitDays.length * 10) +
+  (studySessions.length * 20) +
+  (completedGoals * 30) +
+  (dailyRewards.length * 5);
     const yourLevel = Math.floor(yourXP / 100) + 1;
 const xpForNextLevel = yourLevel * 100;
 const xpProgress = yourXP % 100;
