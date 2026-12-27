@@ -776,7 +776,16 @@ function renderStudySessions() {
   const badge = document.getElementById("firstStepBadge");
   const consistencyBadge = document.getElementById("consistencyBadge");
   const scholarBadge = document.getElementById("scholarBadge");
+  const goalGetterBadge = document.getElementById("goalGetterBadge");
 
+const completedGoals = (data.goals || [])
+  .filter(goal => goal.done).length;
+
+if (goalGetterBadge) {
+  goalGetterBadge.textContent = completedGoals >= 1
+    ? "🏅 Unlocked!"
+    : "🔒 Locked";
+}
 const studySessions = JSON.parse(
   localStorage.getItem("levelUp90Study") || "[]"
 );
