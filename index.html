@@ -555,7 +555,8 @@ function addWater() {
   data.water++;
   saveData(data);
   render();
-}
+  updateAchievements();
+    }
 
 function removeWater() {
   const data = loadData();
