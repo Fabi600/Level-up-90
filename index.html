@@ -1048,6 +1048,29 @@ list.innerHTML = `
   </div>
 `).join("");
 }
+  function claimDailyReward() {
+  const todayDate = new Date().toLocaleDateString();
+
+  const rewards = JSON.parse(
+    localStorage.getItem("levelUp90DailyRewards") || "[]"
+  );
+
+  if (rewards.includes(todayDate)) {
+    alert("You have already claimed today's reward!");
+    return;
+  }
+
+  rewards.push(todayDate);
+
+  localStorage.setItem(
+    "levelUp90DailyRewards",
+    JSON.stringify(rewards)
+  );
+
+  alert("🎉 Congratulations! You earned 5 XP!");
+
+  renderLeaderboard();
+}
   
 </script>
 
