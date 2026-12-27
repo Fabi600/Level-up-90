@@ -778,6 +778,13 @@ function renderStudySessions() {
   const consistencyBadge = document.getElementById("consistencyBadge");
   const scholarBadge = document.getElementById("scholarBadge");
   const goalGetterBadge = document.getElementById("goalGetterBadge");
+  const hydrationBadge = document.getElementById("hydrationBadge");
+
+if (hydrationBadge) {
+  hydrationBadge.textContent = (data.water || 0) >= 1
+    ? "🏅 Unlocked!"
+    : "🔒 Locked";
+}
 
 const completedGoals = (data.goals || [])
   .filter(goal => goal.done).length;
