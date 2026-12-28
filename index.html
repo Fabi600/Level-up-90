@@ -1154,7 +1154,17 @@ const progressText = `
         </button>
       </div>
     `;
-  }).join("");
+  }).join("") + (completedCount === 3 ? `
+  <div class="module">
+    <h3>🎁 DAILY COMPLETION BONUS</h3>
+    <p>Claim your extra 50 XP!</p>
+    <button type="button"
+      onclick="claimChallengeBonus()"
+      ${challengeData.bonusClaimed ? "disabled" : ""}>
+      ${challengeData.bonusClaimed ? "🏅 BONUS CLAIMED" : "🎁 CLAIM +50 XP"}
+    </button>
+  </div>
+` : "");
   }
   
 function completeDailyChallenge(index) {
