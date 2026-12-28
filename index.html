@@ -1095,24 +1095,26 @@ list.innerHTML = `
 
   renderLeaderboard();
 }
-  function renderDailyChallenges() {
-    const today = new Date().toLocaleDateString();
+  
+function renderDailyChallenges() {
+  const today = new Date().toLocaleDateString();
 
-let challengeData = JSON.parse(
-  localStorage.getItem("levelUp90Challenges") || "{}"
-);
-
-if (challengeData.date !== today) {
-  challengeData = {
-    date: today,
-    completed: []
-  };
-
-  localStorage.setItem(
-    "levelUp90Challenges",
-    JSON.stringify(challengeData)
+  let challengeData = JSON.parse(
+    localStorage.getItem("levelUp90Challenges") || "{}"
   );
+
+  if (challengeData.date !== today) {
+    challengeData = {
+      date: today,
+      completed: []
+    };
+
+    localStorage.setItem(
+      "levelUp90Challenges",
+      JSON.stringify(challengeData)
+    );
   }
+
   const challenges = [
     { name: "📚 Complete one study session", xp: 20 },
     { name: "🎯 Complete one goal", xp: 30 },
@@ -1121,12 +1123,21 @@ if (challengeData.date !== today) {
 
   const list = document.getElementById("dailyChallengesList");
 
-  list.innerHTML = challenges.map(challenge => `
-    <div class="module">
-      <h3>${challenge.name}</h3>
-      <p>Reward: ${challenge.xp} XP</p>
-    </div>
-  `).join("");
+  list.innerHTML = challenges.map((challenge, index) => {
+    const done = challengeData.completed.includes(index);
+
+    return `
+      <div class="module">
+        <h3>${challenge.name}</h3>
+        <p>Reward: ${challenge.xp} XP</p>
+        <button type="button"
+          onclick="completeDailyChallenge(${index})"
+          ${done ? "disabled" : ""}>
+          ${done ? "🏅 COMPLETED" : "COMPLETE CHALLENGE"}
+        </button>
+      </div>
+    `;
+  }).join("");
   }
   
 </script>
