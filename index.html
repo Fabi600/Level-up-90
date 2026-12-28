@@ -1140,6 +1140,86 @@ function renderDailyChallenges() {
   }).join("");
   }
   
+function completeDailyChallenge(index) {
+  const today = new Date().toLocaleDateString();
+
+  const challenges = [
+    { name: "Study", xp: 20 },
+    { name: "Goal", xp: 30 },
+    { name: "Water", xp: 10 }
+  ];
+
+  const challenge = challenges[index];
+
+  if (!challenge) return;
+
+  const challengeData = JSON.parse(
+    localStorage.getItem("levelUp90Challenges") || "{}"
+  );
+
+  if (challengeData.date !== today) return;
+
+  if (challengeData.completed.includes(index)) {
+    alert("Challenge already completed!");
+    return;
+  }
+
+  if (index === 0) {
+    const sessions = JSON.parse(
+      localStorage.getItem("levelUp90Study") || "[]"
+    );
+
+    if (!sessions.some(session => session.date === today)) {
+      alert("Complete a study session first!");
+      return;
+    }
+  }
+
+  if (index === 1) {
+    const data = JSON.parse(
+      localStorage.getItem("levelUp90") || "{}"
+    );
+
+    if (!(data.goals || []).some(goal => goal.done)) {
+      alert("Complete a goal first!");
+      return;
+    }
+  }
+
+  if (index === 2) {
+    const data = JSON.parse(
+      localStorage.getItem("levelUp90") || "{}"
+    );
+
+    if (!(Number(data.water) > 0)) {
+      alert("Track a glass of water first!");
+      return;
+    }
+  }
+
+  challengeData.completed.push(index);
+
+  localStorage.setItem(
+    "levelUp90Challenges",
+    JSON.stringify(challengeData)
+  );
+
+  let totalXP = Number(
+    localStorage.getItem("levelUp90ChallengeXP") || 0
+  );
+
+  totalXP += challenge.xp;
+
+  localStorage.setItem(
+    "levelUp90ChallengeXP",
+    totalXP
+  );
+
+  alert("🏆 Challenge completed! +" + challenge.xp + " XP");
+
+  renderDailyChallenges();
+  }
+  
 </script>
 
 </body>
