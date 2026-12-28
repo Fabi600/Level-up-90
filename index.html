@@ -1095,6 +1095,22 @@ list.innerHTML = `
 
   renderLeaderboard();
 }
+  function renderDailyChallenges() {
+  const challenges = [
+    { name: "📚 Complete one study session", xp: 20 },
+    { name: "🎯 Complete one goal", xp: 30 },
+    { name: "💧 Track one glass of water", xp: 10 }
+  ];
+
+  const list = document.getElementById("dailyChallengesList");
+
+  list.innerHTML = challenges.map(challenge => `
+    <div class="module">
+      <h3>${challenge.name}</h3>
+      <p>Reward: ${challenge.xp} XP</p>
+    </div>
+  `).join("");
+  }
   
 </script>
 
