@@ -1096,6 +1096,23 @@ list.innerHTML = `
   renderLeaderboard();
 }
   function renderDailyChallenges() {
+    const today = new Date().toLocaleDateString();
+
+let challengeData = JSON.parse(
+  localStorage.getItem("levelUp90Challenges") || "{}"
+);
+
+if (challengeData.date !== today) {
+  challengeData = {
+    date: today,
+    completed: []
+  };
+
+  localStorage.setItem(
+    "levelUp90Challenges",
+    JSON.stringify(challengeData)
+  );
+  }
   const challenges = [
     { name: "📚 Complete one study session", xp: 20 },
     { name: "🎯 Complete one goal", xp: 30 },
