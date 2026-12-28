@@ -1127,6 +1127,18 @@ function renderDailyChallenges() {
   ];
 
   const list = document.getElementById("dailyChallengesList");
+  const completedCount = challengeData.completed.length;
+
+const progressText = `
+  <div class="module">
+    <h3>🏆 DAILY PROGRESS</h3>
+    <h2>${completedCount}/3 COMPLETED</h2>
+    <p>${completedCount === 3
+      ? "🎉 ALL CHALLENGES COMPLETED!"
+      : "Keep going! You're making progress."
+    }</p>
+  </div>
+`;
 
   list.innerHTML = challenges.map((challenge, index) => {
     const done = challengeData.completed.includes(index);
