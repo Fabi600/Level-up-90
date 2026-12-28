@@ -1236,6 +1236,43 @@ function completeDailyChallenge(index) {
 
   renderDailyChallenges();
   }
+  function claimChallengeBonus() {
+  const today = new Date().toLocaleDateString();
+
+  const challengeData = JSON.parse(
+    localStorage.getItem("levelUp90Challenges") || "{}"
+  );
+
+  if (challengeData.date !== today ||
+      challengeData.completed.length !== 3) {
+    alert("Complete all 3 challenges first!");
+    return;
+  }
+
+  if (challengeData.bonusClaimed) {
+    alert("Bonus already claimed today!");
+    return;
+  }
+
+  challengeData.bonusClaimed = true;
+
+  localStorage.setItem(
+    "levelUp90Challenges",
+    JSON.stringify(challengeData)
+  );
+
+  let totalXP = Number(
+    localStorage.getItem("levelUp90ChallengeXP") || 0
+  );
+
+  totalXP += 50;
+
+  localStorage.setItem("levelUp90ChallengeXP", totalXP);
+
+  alert("🏆 DAILY BONUS CLAIMED! +50 XP");
+
+  renderDailyChallenges();
+    }
   
 </script>
 
