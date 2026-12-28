@@ -1140,7 +1140,7 @@ const progressText = `
   </div>
 `;
 
-  list.innerHTML = challenges.map((challenge, index) => {
+  list.innerHTML = progressText + challenges.map((challenge, index) => {
     const done = challengeData.completed.includes(index);
 
     return `
