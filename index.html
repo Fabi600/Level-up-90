@@ -678,6 +678,33 @@ function calculateXP() {
   return habitDays.length * 10 + sessions.length * 20 + completedGoals * 30 +
     dailyRewards.length * 5 + challengeXP;
 }
+  function updateXPHistory() {
+  const history = readJSON("levelUp90XPHistory", []);
+  const today = new Date().toLocaleDateString();
+  const totalXP = calculateXP();
+
+  const existing = history.find(entry => entry.date === today);
+
+  if (existing) {
+    existing.xp = totalXP;
+  } else {
+    history.push({
+      date: today,
+      xp: totalXP
+    });
+  }
+
+  localStorage.setItem("levelUp90XPHistory", JSON.stringify(history));
+
+  const display = document.getElementById("xpHistory");
+
+  if (display) {
+    display.innerHTML = history.slice(-7).reverse().map(entry =>
+      `<p>${entry.date} — <strong>${entry.xp} XP</strong></p>`
+    ).join("");
+  }
+}
+  
 function renderLeaderboard() {
   const xp = calculateXP();
   const level = Math.floor(xp / 100) + 1;
