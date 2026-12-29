@@ -895,6 +895,7 @@ function closeDailyChallenges() {
 function renderDailyChallenges() {
   const data = getChallengeData();
   const rewards = getChallengeRewards();
+  const count = data.completed.length;
 
 const challenges = [
   {name:"📚 Complete one study session",xp:rewards[0]},
