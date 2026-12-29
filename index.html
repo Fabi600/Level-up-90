@@ -344,6 +344,34 @@ function recordHabitDay() {
   }
     }
 
+  function updateStreakCalendar() {
+  const calendar = document.getElementById("streakCalendar");
+  if (!calendar) return;
+
+  const habitDays = new Set(readJSON("levelUp90HabitDays", []));
+  const startDateValue = localStorage.getItem("levelUp90StartDate") || "2026-12-28";
+  const startDate = new Date(startDateValue + "T12:00:00");
+
+  calendar.innerHTML = "";
+
+  for (let i = 0; i < 90; i++) {
+    const date = new Date(startDate);
+    date.setDate(startDate.getDate() + i);
+
+    const dateKey = date.toLocaleDateString();
+    const day = document.createElement("div");
+
+    day.textContent = i + 1;
+    day.title = "Day " + (i + 1) + " — " + dateKey;
+
+    day.style.cssText =
+      "padding:8px 0;text-align:center;border-radius:6px;font-size:12px;color:#111;background:" +
+      (habitDays.has(dateKey) ? "gold" : "#444") + ";";
+
+    calendar.appendChild(day);
+  }
+  }
+
 function render() {
   const data = loadData();
   const habitList = document.getElementById("habitList");
