@@ -1316,6 +1316,16 @@ function completeDailyChallenge(index) {
 
 </section>
 
+  function openProfile() {
+  document.getElementById("profileSection").style.display = "block";
+
+  updateProfile();
+
+  document.getElementById("profileSection").scrollIntoView({
+    behavior: "smooth"
+  });
+    }
+
   function closeProfile() {
   document.getElementById("profileSection").style.display = "none";
 
