@@ -935,7 +935,7 @@ const challenges = [
 }
 function completeDailyChallenge(index) {
   const data = getChallengeData();
-  const xpRewards = [20,30,10];
+  const xpRewards = getChallengeRewards();
   if (data.completed.includes(index)) return;
   if (index === 0) {
     const sessions = readJSON("levelUp90Study", []);
