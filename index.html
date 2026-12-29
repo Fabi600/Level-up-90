@@ -583,6 +583,7 @@ function closeLeaderboard() {
   closeSection("leaderboardSection");
   showSection("achievementsSection");
 }
+  
   function updateWeeklyReport() {
   const history = readJSON("levelUp90DailyHistory", {});
   const habitDays = readJSON("levelUp90HabitDays", []);
@@ -612,10 +613,42 @@ function closeLeaderboard() {
     weeklyStudy * 20 +
     rewards.filter(day => last7Days.includes(day)).length * 5;
 
+  const habitScore = Math.min(
+    habitDays.filter(day => last7Days.includes(day)).length / 7, 1
+  );
+
+  const studyScore = Math.min(weeklyStudy / 3, 1);
+
+  const rewardScore = Math.min(
+    rewards.filter(day => last7Days.includes(day)).length / 7, 1
+  );
+
+  const weeklyScore = Math.round(
+    ((habitScore + studyScore + rewardScore) / 3) * 100
+  );
+
   document.getElementById("weeklyXP").textContent = weeklyXP + " XP";
   document.getElementById("weeklyHabits").textContent = weeklyHabits;
   document.getElementById("weeklyStudy").textContent = weeklyStudy;
   document.getElementById("weeklyWater").textContent = weeklyWater;
+
+  document.getElementById("weeklyScore").textContent =
+    weeklyScore + "%";
+
+  document.getElementById("weeklyBar").style.width =
+    weeklyScore + "%";
+
+  let message = "Keep going! Every small step counts.";
+
+  if (weeklyScore >= 100) {
+    message = "Outstanding! You reached your weekly milestone!";
+  } else if (weeklyScore >= 70) {
+    message = "Excellent consistency! Keep building.";
+  } else if (weeklyScore >= 40) {
+    message = "Good progress! Keep showing up.";
+  }
+
+  document.getElementById("weeklyMessage").textContent = message;
   }
 function claimDailyReward() {
   const rewards = readJSON("levelUp90DailyRewards", []);
