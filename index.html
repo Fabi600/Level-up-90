@@ -874,6 +874,14 @@ function getChallengeData() {
   if (daysPassed <= 60) return "INTERMEDIATE";
   return "ADVANCED";
   }
+  function getChallengeRewards() {
+  const difficulty = getChallengeDifficulty();
+
+  if (difficulty === "STARTER") return [20, 30, 10];
+  if (difficulty === "INTERMEDIATE") return [25, 35, 15];
+
+  return [30, 40, 20];
+    }
 function openDailyChallenges() {
   closeSection("leaderboardSection");
   closeSection("achievementsSection");
