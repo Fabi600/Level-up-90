@@ -304,6 +304,21 @@ function recordHabitDay() {
   return { currentStreak, bestStreak };
 }
 
+  function updateStreakDisplay() {
+  const streak = updateStreak();
+
+  const current = document.getElementById("currentStreak");
+  const best = document.getElementById("bestStreak");
+
+  if (current) {
+    current.textContent = streak.currentStreak + " days";
+  }
+
+  if (best) {
+    best.textContent = streak.bestStreak + " days";
+  }
+    }
+
 function render() {
   const data = loadData();
   const habitList = document.getElementById("habitList");
