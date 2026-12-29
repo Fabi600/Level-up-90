@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>LEVEL UP 90</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080808;color:#fff;font-family:Arial,sans-serif;padding:18px;line-height:1.5}
+header{text-align:center;padding:24px 0}
+.logo{color:#d4af37;font-size:30px;font-weight:900;letter-spacing:3px}
+.tagline{color:#999;font-size:11px;letter-spacing:2px;margin-top:8px}
+h1{font-size:25px;margin:22px 0 8px}
+h2{font-size:19px;color:#d4af37;margin-bottom:12px}
+h3{font-size:15px;color:#d4af37;margin:8px 0}
+p{color:#aaa;margin:6px 0;line-height:1.5}
+.card{background:#151515;border:1px solid #383024;border-radius:16px;padding:18px;margin:18px 0}
+.score{font-size:42px;font-weight:bold;color:#d4af37;margin:10px 0}
+.bar{height:10px;background:#333;border-radius:20px;overflow:hidden;margin-top:12px}
+.fill{height:100%;width:0;background:#d4af37;transition:width .25s}
+input,select,textarea{display:block;width:100%;padding:13px;margin:8px 0;background:#222;border:1px solid #555;border-radius:9px;color:#fff;font-size:15px}
+textarea{font-family:Arial,sans-serif;resize:vertical}
+button{background:#d4af37;color:#080808;border:0;border-radius:9px;padding:12px 15px;font-weight:bold;cursor:pointer;margin:6px 5px 4px 0;font-size:14px}
+button:active{opacity:.75}
+button:disabled{background:#555;color:#aaa;cursor:not-allowed}
+.secondary{background:#444;color:#fff}
+.habit,.meal,.entry{background:#222;padding:12px;border-radius:9px;margin:9px 0}
+.habit{display:flex;align-items:center;gap:10px}
+.habit input{width:20px;height:20px;margin:0;accent-color:#d4af37}
+.habit span{flex:1}
+.habit.done span{text-decoration:line-through;color:#888}
+.modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.module{background:#171717;border:1px solid #383024;border-radius:12px;padding:16px 10px;text-align:center;min-width:0}
+.module span{font-size:25px}
+.module h3{font-size:13px}
+.module[onclick]{cursor:pointer}
+.badge{display:inline-block;padding:5px 9px;background:#292929;border-radius:20px;margin-top:5px;font-size:12px}
+.small{font-size:12px;color:#999}
+.section-hidden{display:none}
+footer{text-align:center;margin:35px 0 15px;color:#777;font-size:11px}
+@media(min-width:700px){body{max-width:760px;margin:auto}.modules{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">LEVEL UP 90</div>
+  <div class="tagline">BECOME BETTER EVERY DAY</div>
+</header>
+
+<h1>Welcome to your journey.</h1>
+<p>Small steps. Consistent progress. A better tomorrow.</p>
+
+<section class="card">
+  <h2>YOUR DAILY PROGRESS</h2>
+  <div class="score" id="score">0%</div>
+  <p id="progressText">Your journey starts today.</p>
+  <div class="bar"><div class="fill" id="progressBar"></div></div>
+</section>
+
+<section class="card">
+  <h2>🔥 HABIT TRACKER</h2>
+  <div id="habitList"></div>
+  <input id="habitInput" placeholder="Enter a new habit" maxlength="80">
+  <button type="button" onclick="addHabit()">+ Add Habit</button>
+</section>
+
+<section class="card">
+  <h2>🥗 NUTRITION TRACKER</h2>
+  <p>Record your meals and build balanced eating habits.</p>
+  <select id="mealType">
+    <option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option>
+  </select>
+  <input id="mealInput" placeholder="What did you eat?" maxlength="120">
+  <button type="button" onclick="addMeal()">+ Record Meal</button>
+  <div id="mealList"></div>
+</section>
+
+<section class="card">
+  <h2>💧 WATER TRACKER</h2>
+  <p>Record each glass of water you drink.</p>
+  <div class="score"><span id="waterCount">0</span> <span style="font-size:16px">glasses</span></div>
+  <button type="button" onclick="addWater()">+ Add a glass</button>
+  <button type="button" class="secondary" onclick="removeWater()">Undo</button>
+</section>
+
+<section class="card">
+  <h2>🎯 MY GOALS</h2>
+  <p>Set meaningful goals and celebrate your progress.</p>
+  <input id="goalInput" placeholder="Enter your goal" maxlength="120">
+  <button type="button" onclick="addGoal()">+ Add Goal</button>
+  <div id="goalList"></div>
+</section>
+
+<section class="card" id="journalSection" style="display:none">
+  <h2>📖 MY JOURNAL</h2>
+  <p>Reflect, learn and record your journey.</p>
+  <input id="journalTitle" placeholder="Entry title" maxlength="100">
+  <textarea id="journalText" placeholder="What happened today? What did you learn?" rows="5"></textarea>
+  <button type="button" onclick="saveJournalEntry()">Save Entry</button>
+  <button type="button" class="secondary" onclick="closeSection('journalSection')">← BACK</button>
+  <div id="journalList"></div>
+</section>
+
+<section class="card" id="studySection" style="display:none">
+  <h2>📚 STUDY TRACKER</h2>
+  <p>Track your learning and celebrate every study session.</p>
+  <input id="studySubject" placeholder="Subject (e.g. Mathematics)" maxlength="80">
+  <input id="studyMinutes" type="number" min="1" max="1440" placeholder="Study duration in minutes">
+  <textarea id="studyNotes" placeholder="What did you learn? (Optional)" rows="3"></textarea>
+  <button type="button" onclick="saveStudySession()">Save Study Session</button>
+  <button type="button" class="secondary" onclick="closeSection('studySection')">← BACK</button>
+  <h3>MY STUDY HISTORY</h3>
+  <p id="studyTotal">Total study time: 0 minutes</p>
+  <div id="studyList"></div>
+</section>
+
+<section class="card" id="aiCoachSection" style="display:none">
+  <h2>🤖 LEVEL UP AI COACH</h2>
+  <p>This is an offline demo coach with programmed responses, not a live AI service.</p>
+  <div class="entry"><h3>👋 Welcome to your Coach!</h3><p>Ask about habits, studying, goals, focus or motivation.</p></div>
+  <div id="chatMessages"></div>
+  <p id="typingIndicator" style="display:none;color:#d4af37">LEVEL UP Coach is thinking...</p>
+  <input id="aiMessage" placeholder="Ask your coach something..." maxlength="300">
+  <button type="button" onclick="sendAIMessage()">Send Message ➤</button>
+  <button type="button" class="secondary" onclick="closeSection('aiCoachSection')">← BACK</button>
+</section>
+
+<section class="card">
+  <h2>YOUR TOOLS</h2>
+  <div class="modules">
+    <div class="module" onclick="openAICoach()"><span>🤖</span><h3>AI COACH</h3></div>
+    <div class="module" onclick="openJournal()"><span>📖</span><h3>JOURNAL</h3></div>
+    <div class="module" onclick="openStudyTracker()"><span>📚</span><h3>STUDY TRACKER</h3></div>
+    <div class="module" onclick="openAchievements()"><span>🏆</span><h3>ACHIEVEMENTS</h3></div>
+    <div class="module" onclick="openProfile()"><span>👤</span><h3>PROFILE</h3></div>
+    <div class="module" onclick="openDailyChallenges()"><span>🎯</span><h3>DAILY CHALLENGES</h3></div>
+  </div>
+</section>
+
+<section class="card" id="achievementsSection" style="display:none">
+  <h2>🏆 MY ACHIEVEMENTS</h2>
+  <p>Celebrate every milestone on your LEVEL UP journey!</p>
+  <div class="entry"><h3>🥉 FIRST STEP</h3><p>Complete your first habit today.</p><span id="firstStepBadge" class="badge">🔒 Locked</span></div>
+  <div class="entry"><h3>🔥 CONSISTENCY</h3><p>Complete habits on 3 different days.</p><span id="consistencyBadge" class="badge">🔒 Locked</span></div>
+  <div class="entry"><h3>📚 SCHOLAR</h3><p>Complete 5 study sessions.</p><span id="scholarBadge" class="badge">🔒 Locked</span></div>
+  <div class="entry"><h3>🎯 GOAL GETTER</h3><p>Complete your first goal.</p><span id="goalGetterBadge" class="badge">🔒 Locked</span></div>
+  <div class="entry"><h3>💧 HYDRATION HERO</h3><p>Track your first glass of water.</p><span id="hydrationBadge" class="badge">🔒 Locked</span></div>
+  <button type="button" onclick="openLeaderboard()">🏆 VIEW LEADERBOARD</button>
+  <button type="button" class="secondary" onclick="closeSection('achievementsSection')">← BACK</button>
+</section>
+
+<section class="card" id="leaderboardSection" style="display:none">
+  <h2>🏆 LEADERBOARD</h2>
+  <p>LEVEL UP 90 — SAMPLE SCORES</p>
+  <p class="small">Other names are demo entries, not real online players.</p>
+  <div id="leaderboardList"></div>
+  <button type="button" onclick="openDailyChallenges()">🎯 DAILY CHALLENGES</button>
+  <button type="button" class="secondary" onclick="closeLeaderboard()">← BACK TO ACHIEVEMENTS</button>
+</section>
+
+<section class="card" id="dailyChallengesSection" style="display:none">
+  <h2>🎯 DAILY CHALLENGES</h2>
+  <p>Complete today's challenges and earn bonus XP.</p>
+  <div id="dailyChallengesList"></div>
+  <button type="button" class="secondary" onclick="closeDailyChallenges()">← BACK</button>
+</section>
+
+<section class="card" id="profileSection" style="display:none">
+  <h2>👤 MY PROFILE</h2>
+  <div class="module">
+    <h3>LEVEL UP MEMBER</h3>
+    <p id="profileUsername">Username: LEVEL UP MEMBER</p>
+    <p id="profileLevel">Level: 1</p>
+    <p id="profileXP">XP: 0</p>
+  </div>
+  <button type="button" class="secondary" onclick="closeSection('profileSection')">← BACK</button>
+</section>
+
+<footer>LEVEL UP 90<br>YOUR JOURNEY. YOUR PROGRESS. YOUR FUTURE.</footer>
+
+<script>
+"use strict";
+
+const today = new Date().toLocaleDateString();
+
+function readJSON(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch (error) {
+    console.error("Could not read saved data:", key, error);
+    return fallback;
+  }
+}
+
+function loadData() {
+  let data = readJSON("levelUp90", {});
+  if (!data || typeof data !== "object") data = {};
+
+  if (data.date !== today) {
+    data = {
+      date: today,
+      habits: Array.isArray(data.habits) && data.habits.length
+        ? data.habits.map(h => ({name: String(h.name || "Habit"), done: false}))
+        : [
+            {name:"Study and learn",done:false},
+            {name:"Exercise or move",done:false},
+            {name:"Read or journal",done:false},
+            {name:"Drink water",done:false}
+          ],
+      meals: [],
+      water: 0,
+      goals: Array.isArray(data.goals) ? data.goals : []
+    };
+    saveData(data);
+  }
+
+  if (!Array.isArray(data.habits)) data.habits = [];
+  if (!Array.isArray(data.meals)) data.meals = [];
+  if (!Array.isArray(data.goals)) data.goals = [];
+  data.water = Math.max(0, Number(data.water) || 0);
+  return data;
+}
+
+function saveData(data) {
+  localStorage.setItem("levelUp90", JSON.stringify(data));
+}
+
+function recordHabitDay() {
+  const days = readJSON("levelUp90HabitDays", []);
+  if (!days.includes(today)) days.push(today);
+  localStorage.setItem("levelUp90HabitDays", JSON.stringify(days));
+}
+
+function render() {
+  const data = loadData();
+  const habitList = document.getElementById("habitList");
+  habitList.innerHTML = "";
+
+  data.habits.forEach((habit, index) => {
+    const item = document.createElement("div");
+    item.className = "habit" + (habit.done ? " done" : "");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = Boolean(habit.done);
+    checkbox.setAttribute("aria-label", "Complete " + habit.name);
+    checkbox.addEventListener("change", () => toggleHabit(index));
+    const name = document.createElement("span");
+    name.textContent = habit.name;
+    item.append(checkbox, name);
+    habitList.appendChild(item);
+  });
+
+  const mealList = document.getElementById("mealList");
+  mealList.innerHTML = "";
+  data.meals.forEach(meal => {
+    const item = document.createElement("div");
+    item.className = "meal";
+    item.textContent = meal.type + ": " + meal.name;
+    mealList.appendChild(item);
+  });
+
+  document.getElementById("waterCount").textContent = data.water;
+  renderGoals(data);
+  updateProgress(data);
+}
+
+function addHabit() {
+  const input = document.getElementById("habitInput");
+  const name = input.value.trim();
+  if (!name) { alert("Please enter a habit."); return; }
+  const data = loadData();
+  data.habits.push({name, done:false});
+  saveData(data);
+  input.value = "";
+  render();
+}
+
+function toggleHabit(index) {
+  const data = loadData();
+  if (!data.habits[index]) return;
+  data.habits[index].done = !data.habits[index].done;
+  if (data.habits[index].done) recordHabitDay();
+  saveData(data);
+  render();
+  updateAchievements();
+  updateProfile();
+}
+
+function addMeal() {
+  const input = document.getElementById("mealInput");
+  const name = input.value.trim();
+  if (!name) { alert("Please enter what you ate."); return; }
+  const data = loadData();
+  data.meals.push({type:document.getElementById("mealType").value,name});
+  saveData(data);
+  input.value = "";
+  render();
+}
+
+function addWater() {
+  const data = loadData();
+  data.water += 1;
+  saveData(data);
+  render();
+  updateAchievements();
+  updateProfile();
+}
+
+function removeWater() {
+  const data = loadData();
+  data.water = Math.max(0, data.water - 1);
+  saveData(data);
+  render();
+  updateAchievements();
+}
+
+function updateProgress(data) {
+  const total = data.habits.length;
+  const completed = data.habits.filter(h => h.done).length;
+  const percentage = total ? Math.round(completed / total * 100) : 0;
+  document.getElementById("score").textContent = percentage + "%";
+  document.getElementById("progressBar").style.width = percentage + "%";
+  document.getElementById("progressText").textContent =
+    completed + " of " + total + " habits completed today.";
+}
+
+function addGoal() {
+  const input = document.getElementById("goalInput");
+  const name = input.value.trim();
+  if (!name) { alert("Please enter a goal."); return; }
+  const data = loadData();
+  data.goals.push({name,done:false});
+  saveData(data);
+  input.value = "";
+  render();
+}
+
+function renderGoals(data) {
+  const list = document.getElementById("goalList");
+  list.innerHTML = "";
+  data.goals.forEach((goal, index) => {
+    const item = document.createElement("div");
+    item.className = "habit" + (goal.done ? " done" : "");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = Boolean(goal.done);
+    checkbox.setAttribute("aria-label", "Complete goal " + goal.name);
+    checkbox.addEventListener("change", () => {
+      const latest = loadData();
+      if (!latest.goals[index]) return;
+      latest.goals[index].done = checkbox.checked;
+      saveData(latest);
+      render();
+      updateAchievements();
+      updateProfile();
+    });
+    const name = document.createElement("span");
+    name.textContent = goal.name;
+    item.append(checkbox, name);
+    list.appendChild(item);
+  });
+}
+
+function showSection(id) {
+  const section = document.getElementById(id);
+  if (!section) return;
+  section.style.display = "block";
+  section.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function closeSection(id) {
+  const section = document.getElementById(id);
+  if (section) section.style.display = "none";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function openJournal() {
+  showSection("journalSection");
+  renderJournal();
+}
+function saveJournalEntry() {
+  const title = document.getElementById("journalTitle").value.trim();
+  const content = document.getElementById("journalText").value.trim();
+  if (!title || !content) { alert("Please enter a title and your reflection."); return; }
+  const entries = readJSON("levelUp90Journal", []);
+  entries.unshift({title,content,date:new Date().toLocaleDateString()});
+  localStorage.setItem("levelUp90Journal", JSON.stringify(entries));
+  document.getElementById("journalTitle").value = "";
+  document.getElementById("journalText").value = "";
+  renderJournal();
+}
+function renderJournal() {
+  const list = document.getElementById("journalList");
+  const entries = readJSON("levelUp90Journal", []);
+  list.innerHTML = "";
+  entries.forEach(entry => {
+    const item = document.createElement("div");
+    item.className = "entry";
+    const heading = document.createElement("h3");
+    heading.textContent = entry.title;
+    const date = document.createElement("p");
+    date.className = "small";
+    date.textContent = entry.date;
+    const text = document.createElement("p");
+    text.textContent = entry.content;
+    item.append(heading,date,text);
+    list.appendChild(item);
+  });
+}
+
+function openStudyTracker() {
+  showSection("studySection");
+  renderStudySessions();
+}
+function saveStudySession() {
+  const subject = document.getElementById("studySubject").value.trim();
+  const minutes = Number(document.getElementById("studyMinutes").value);
+  const notes = document.getElementById("studyNotes").value.trim();
+  if (!subject || !Number.isFinite(minutes) || minutes < 1) {
+    alert("Please enter a subject and a valid study duration.");
+    return;
+  }
+  const sessions = readJSON("levelUp90Study", []);
+  sessions.unshift({subject,minutes,notes,date:today});
+  localStorage.setItem("levelUp90Study", JSON.stringify(sessions));
+  document.getElementById("studySubject").value = "";
+  document.getElementById("studyMinutes").value = "";
+  document.getElementById("studyNotes").value = "";
+  renderStudySessions();
+  updateAchievements();
+  updateProfile();
+}
+function renderStudySessions() {
+  const list = document.getElementById("studyList");
+  const sessions = readJSON("levelUp90Study", []);
+  const totalMinutes = sessions.reduce((sum,s) => sum + (Number(s.minutes) || 0),0);
+  document.getElementById("studyTotal").textContent = "Total study time: " + totalMinutes + " minutes";
+  list.innerHTML = "";
+  sessions.forEach(session => {
+    const item = document.createElement("div");
+    item.className = "entry";
+    const heading = document.createElement("h3");
+    heading.textContent = session.subject;
+    const date = document.createElement("p");
+    date.className = "small";
+    date.textContent = session.date;
+    const duration = document.createElement("p");
+    duration.textContent = session.minutes + " minutes";
+    const notes = document.createElement("p");
+    notes.textContent = session.notes || "No notes added.";
+    item.append(heading,date,duration,notes);
+    list.appendChild(item);
+  });
+}
+
+function openAICoach() { showSection("aiCoachSection"); }
+let chatHistory = [];
+function sendAIMessage() {
+  const input = document.getElementById("aiMessage");
+  const messages = document.getElementById("chatMessages");
+  const typing = document.getElementById("typingIndicator");
+  const message = input.value.trim();
+  if (!message) { alert("Please enter a message."); return; }
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "entry";
+  userMessage.textContent = "You: " + message;
+  messages.appendChild(userMessage);
+  chatHistory.push({role:"user",content:message});
+  input.value = "";
+  typing.style.display = "block";
+
+  window.setTimeout(() => {
+    typing.style.display = "none";
+    const q = message.toLowerCase();
+    let answer;
+    if (q.includes("study") || q.includes("school")) {
+      answer = "Try one focused study block, take a short break, then test yourself on what you learned.";
+    } else if (q.includes("discipline") || q.includes("lazy")) {
+      answer = "Choose one small task, set a realistic time to do it, and finish it before adding another.";
+    } else if (q.includes("goal") || q.includes("success")) {
+      answer = "Break your big goal into smaller steps. Pick one action you can complete today.";
+    } else if (q.includes("stress") || q.includes("sad")) {
+      answer = "Take things one step at a time. Pause, breathe, and consider talking with someone you trust.";
+    } else if (q.includes("exercise") || q.includes("workout")) {
+      answer = "Choose safe movement you enjoy, and give yourself enough time to rest and recover.";
+    } else if (q.includes("faith") || q.includes("god")) {
+      answer = "Make time for prayer or reflection, and let your values guide the choices you make.";
+    } else if (q.includes("time") || q.includes("manage")) {
+      answer = "Choose your three most important tasks and give each one a realistic time slot.";
+    } else {
+      answer = "Every big change begins with a small step. What is one useful action you can take today?";
+    }
+    const reply = document.createElement("div");
+    reply.className = "entry";
+    reply.textContent = "LEVEL UP Coach: " + answer;
+    messages.appendChild(reply);
+    chatHistory.push({role:"assistant",content:answer});
+  },900);
+}
+
+function updateAchievements() {
+  const data = loadData();
+  const habitsToday = data.habits.filter(h => h.done).length;
+  const days = readJSON("levelUp90HabitDays", []);
+  const sessions = readJSON("levelUp90Study", []);
+  const completedGoals = data.goals.filter(g => g.done).length;
+  document.getElementById("firstStepBadge").textContent = habitsToday >= 1 ? "🏅 Unlocked!" : "🔒 Locked";
+  document.getElementById("consistencyBadge").textContent = days.length >= 3 ? "🏅 Unlocked!" : "🔒 Locked";
+  document.getElementById("scholarBadge").textContent = sessions.length >= 5 ? "🏅 Unlocked!" : "🔒 Locked";
+  document.getElementById("goalGetterBadge").textContent = completedGoals >= 1 ? "🏅 Unlocked!" : "🔒 Locked";
+  document.getElementById("hydrationBadge").textContent = data.water >= 1 ? "🏅 Unlocked!" : "🔒 Locked";
+}
+function openAchievements() {
+  updateAchievements();
+  showSection("achievementsSection");
+}
+
+function calculateXP() {
+  const habitDays = readJSON("levelUp90HabitDays", []);
+  const sessions = readJSON("levelUp90Study", []);
+  const data = loadData();
+  const completedGoals = data.goals.filter(g => g.done).length;
+  const dailyRewards = readJSON("levelUp90DailyRewards", []);
+  const challengeXP = Number(localStorage.getItem("levelUp90ChallengeXP") || 0);
+  return habitDays.length * 10 + sessions.length * 20 + completedGoals * 30 +
+    dailyRewards.length * 5 + challengeXP;
+}
+function renderLeaderboard() {
+  const xp = calculateXP();
+  const level = Math.floor(xp / 100) + 1;
+  const progress = xp % 100;
+  let rank = "BEGINNER";
+  if (level >= 16) rank = "LEVEL UP MASTER";
+  else if (level >= 11) rank = "LEGEND";
+  else if (level >= 8) rank = "ELITE";
+  else if (level >= 5) rank = "DISCIPLINED";
+  else if (level >= 3) rank = "RISING STAR";
+
+  const players = [
+    {name:"LEVEL UP KING",points:950},
+    {name:"DISCIPLINE MASTER",points:820},
+    {name:"FOCUS LEGEND",points:700},
+    {name:"YOU",points:xp}
+  ].sort((a,b) => b.points-a.points);
+
+  const list = document.getElementById("leaderboardList");
+  list.innerHTML = `
+    <div class="module">
+      <h3>👑 YOUR LEVEL: ${level}</h3>
+      <p>🏅 RANK: ${rank}</p>
+      <div class="score">${xp} XP</div>
+      <p>${progress} / 100 XP to next level</p>
+      <div class="bar"><div class="fill" style="width:${progress}%"></div></div>
+      <button type="button" onclick="claimDailyReward()">🎁 CLAIM DAILY REWARD (+5 XP)</button>
+    </div>
+  ` + players.map((player,index) => `
+    <div class="module" style="margin-top:10px">
+      <h3>#${index+1} ${player.name}</h3><p>${player.points} XP</p>
+    </div>
+  `).join("");
+}
+function openLeaderboard() {
+  closeSection("achievementsSection");
+  showSection("leaderboardSection");
+  renderLeaderboard();
+}
+function closeLeaderboard() {
+  closeSection("leaderboardSection");
+  showSection("achievementsSection");
+}
+function claimDailyReward() {
+  const rewards = readJSON("levelUp90DailyRewards", []);
+  if (rewards.includes(today)) { alert("You have already claimed today's reward!"); return; }
+  rewards.push(today);
+  localStorage.setItem("levelUp90DailyRewards", JSON.stringify(rewards));
+  alert("You earned 5 XP!");
+  renderLeaderboard();
+  updateProfile();
+}
+
+function getChallengeData() {
+  let data = readJSON("levelUp90Challenges", {});
+  if (data.date !== today) {
+    data = {date:today,completed:[],bonusClaimed:false};
+    localStorage.setItem("levelUp90Challenges",JSON.stringify(data));
+  }
+  if (!Array.isArray(data.completed)) data.completed = [];
+  return data;
+}
+function openDailyChallenges() {
+  closeSection("leaderboardSection");
+  closeSection("achievementsSection");
+  showSection("dailyChallengesSection");
+  renderDailyChallenges();
+}
+function closeDailyChallenges() {
+  closeSection("dailyChallengesSection");
+  showSection("leaderboardSection");
+}
+function renderDailyChallenges() {
+  const data = getChallengeData();
+  const challenges = [
+    {name:"📚 Complete one study session",xp:20},
+    {name:"🎯 Complete one goal",xp:30},
+    {name:"💧 Track one glass of water",xp:10}
+  ];
+  const count = data.completed.length;
+  const list = document.getElementById("dailyChallengesList");
+  list.innerHTML = `<div class="module"><h3>🏆 DAILY PROGRESS</h3><h2>${count}/3 COMPLETED</h2><p>${count===3?"🎉 ALL CHALLENGES COMPLETED!":"Keep going! You're making progress."}</p></div>`;
+  challenges.forEach((challenge,index) => {
+    const item = document.createElement("div");
+    item.className = "module";
+    item.style.marginTop = "10px";
+    const heading = document.createElement("h3");
+    heading.textContent = challenge.name;
+    const reward = document.createElement("p");
+    reward.textContent = "Reward: " + challenge.xp + " XP";
+    const button = document.createElement("button");
+    const done = data.completed.includes(index);
+    button.textContent = done ? "🏅 COMPLETED" : "COMPLETE CHALLENGE";
+    button.disabled = done;
+    button.addEventListener("click",() => completeDailyChallenge(index));
+    item.append(heading,reward,button);
+    list.appendChild(item);
+  });
+  if (count === 3) {
+    const bonus = document.createElement("div");
+    bonus.className = "module";
+    bonus.style.marginTop = "10px";
+    bonus.innerHTML = "<h3>🎁 DAILY COMPLETION BONUS</h3><p>Claim your extra 50 XP!</p>";
+    const button = document.createElement("button");
+    button.textContent = data.bonusClaimed ? "🏅 BONUS CLAIMED" : "🎁 CLAIM +50 XP";
+    button.disabled = Boolean(data.bonusClaimed);
+    button.addEventListener("click",claimChallengeBonus);
+    bonus.appendChild(button);
+    list.appendChild(bonus);
+  }
+}
+function completeDailyChallenge(index) {
+  const data = getChallengeData();
+  const xpRewards = [20,30,10];
+  if (data.completed.includes(index)) return;
+  if (index === 0) {
+    const sessions = readJSON("levelUp90Study", []);
+    if (!sessions.some(s => s.date === today)) { alert("Complete a study session first!"); return; }
+  }
+  if (index === 1) {
+    const goals = loadData().goals;
+    if (!goals.some(g => g.done)) { alert("Complete a goal first!"); return; }
+  }
+  if (index === 2 && loadData().water < 1) {
+    alert("Track a glass of water first!"); return;
+  }
+  data.completed.push(index);
+  localStorage.setItem("levelUp90Challenges",JSON.stringify(data));
+  const total = Number(localStorage.getItem("levelUp90ChallengeXP") || 0) + xpRewards[index];
+  localStorage.setItem("levelUp90ChallengeXP",String(total));
+  alert("Challenge completed! +" + xpRewards[index] + " XP");
+  renderDailyChallenges();
+  updateProfile();
+}
+function claimChallengeBonus() {
+  const data = getChallengeData();
+  if (data.completed.length !== 3) { alert("Complete all 3 challenges first!"); return; }
+  if (data.bonusClaimed) { alert("Bonus already claimed today!"); return; }
+  data.bonusClaimed = true;
+  localStorage.setItem("levelUp90Challenges",JSON.stringify(data));
+  const total = Number(localStorage.getItem("levelUp90ChallengeXP") || 0) + 50;
+  localStorage.setItem("levelUp90ChallengeXP",String(total));
+  alert("DAILY BONUS CLAIMED! +50 XP");
+  renderDailyChallenges();
+  updateProfile();
+}
+
+function openProfile() {
+  updateProfile();
+  showSection("profileSection");
+}
+function updateProfile() {
+  const level = Math.floor(calculateXP()/100)+1;
+  document.getElementById("profileLevel").textContent = "Level: " + level;
+  document.getElementById("profileXP").textContent = "XP: " + calculateXP();
+}
+
+render();
+updateAchievements();
+updateProfile();
+</script>
+</body>
+</html>
