@@ -859,6 +859,21 @@ function getChallengeData() {
   if (!Array.isArray(data.completed)) data.completed = [];
   return data;
 }
+  function getChallengeDifficulty() {
+  const startDateValue =
+    localStorage.getItem("levelUp90StartDate") || "2026-12-28";
+
+  const startDate = new Date(startDateValue + "T12:00:00");
+  const todayDate = new Date();
+
+  const daysPassed = Math.floor(
+    (todayDate - startDate) / (1000 * 60 * 60 * 24)
+  ) + 1;
+
+  if (daysPassed <= 30) return "STARTER";
+  if (daysPassed <= 60) return "INTERMEDIATE";
+  return "ADVANCED";
+  }
 function openDailyChallenges() {
   closeSection("leaderboardSection");
   closeSection("achievementsSection");
