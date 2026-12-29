@@ -270,6 +270,40 @@ function recordHabitDay() {
   localStorage.setItem("levelUp90HabitDays", JSON.stringify(days));
 }
 
+  function updateStreak() {
+  const habitDays = readJSON("levelUp90HabitDays", []);
+  const completedDays = new Set(habitDays);
+
+  let currentStreak = 0;
+  let bestStreak = 0;
+  let runningStreak = 0;
+
+  for (let i = 89; i >= 0; i--) {
+    const date = new Date();
+    date.setDate(date.getDate() - i);
+
+    if (completedDays.has(date.toLocaleDateString())) {
+      runningStreak++;
+      bestStreak = Math.max(bestStreak, runningStreak);
+    } else {
+      runningStreak = 0;
+    }
+  }
+
+  for (let i = 0; i < 90; i++) {
+    const date = new Date();
+    date.setDate(date.getDate() - i);
+
+    if (completedDays.has(date.toLocaleDateString())) {
+      currentStreak++;
+    } else {
+      break;
+    }
+  }
+
+  return { currentStreak, bestStreak };
+}
+
 function render() {
   const data = loadData();
   const habitList = document.getElementById("habitList");
