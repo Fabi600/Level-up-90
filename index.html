@@ -649,6 +649,13 @@ function closeLeaderboard() {
   }
 
   document.getElementById("weeklyMessage").textContent = message;
+  const weeklyChampion = document.getElementById("weeklyChampion");
+
+if (weeklyScore >= 100) {
+  weeklyChampion.textContent = "🏆 WEEKLY CHAMPION — 100% COMPLETE!";
+} else {
+  weeklyChampion.textContent = "🔒 Weekly Champion: Reach 100% to unlock!";
+}
   }
 function claimDailyReward() {
   const rewards = readJSON("levelUp90DailyRewards", []);
