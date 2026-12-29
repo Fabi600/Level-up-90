@@ -669,7 +669,7 @@ if (weeklyScore >= 100 && !weeklyChampions.includes(weekKey)) {
   const weeklyChampion = document.getElementById("weeklyChampion");
 
 if (weeklyScore >= 100) {
-  weeklyChampion.textContent = "🏆 WEEKLY CHAMPION — 100% COMPLETE!";
+  weeklyChampion.textContent = "🏆 WEEKLY CHAMPION — UNLOCKED! Total wins: " + weeklyChampions.length;
 } else {
   weeklyChampion.textContent = "🔒 Weekly Champion: Reach 100% to unlock!";
 }
