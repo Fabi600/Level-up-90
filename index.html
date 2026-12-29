@@ -40,6 +40,28 @@ button:disabled{background:#555;color:#aaa;cursor:not-allowed}
 .section-hidden{display:none}
 footer{text-align:center;margin:35px 0 15px;color:#777;font-size:11px}
 @media(min-width:700px){body{max-width:760px;margin:auto}.modules{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #completionCertificate,
+  #completionCertificate * {
+    visibility: visible;
+  }
+
+  #completionCertificate {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+
+  #completionCertificate button {
+    display: none;
+  }
+    }
 </style>
 </head>
 <body>
