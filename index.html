@@ -1325,6 +1325,46 @@ function completeDailyChallenge(index) {
   });
     }
   
+  function updateProfile() {
+  const habitDays = JSON.parse(
+    localStorage.getItem("levelUp90HabitDays") || "[]"
+  );
+
+  const studySessions = JSON.parse(
+    localStorage.getItem("levelUp90Study") || "[]"
+  );
+
+  const data = JSON.parse(
+    localStorage.getItem("levelUp90") || "{}"
+  );
+
+  const completedGoals = (data.goals || [])
+    .filter(goal => goal.done).length;
+
+  const dailyRewards = JSON.parse(
+    localStorage.getItem("levelUp90DailyRewards") || "[]"
+  );
+
+  const challengeXP = Number(
+    localStorage.getItem("levelUp90ChallengeXP") || 0
+  );
+
+  const yourXP =
+    (habitDays.length * 10) +
+    (studySessions.length * 20) +
+    (completedGoals * 30) +
+    (dailyRewards.length * 5) +
+    challengeXP;
+
+  const yourLevel = Math.floor(yourXP / 100) + 1;
+
+  document.getElementById("profileLevel").textContent =
+    "Level: " + yourLevel;
+
+  document.getElementById("profileXP").textContent =
+    "XP: " + yourXP;
+    }
+  
 </script>
 
 </body>
