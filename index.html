@@ -935,6 +935,7 @@ const challenges = [
 }
 function completeDailyChallenge(index) {
   const data = getChallengeData();
+  const count = data.completed.length;
   const xpRewards = getChallengeRewards();
   if (data.completed.includes(index)) return;
   if (index === 0) {
