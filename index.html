@@ -225,6 +225,18 @@ function loadData() {
 
 function saveData(data) {
   localStorage.setItem("levelUp90", JSON.stringify(data));
+
+  const history = readJSON("levelUp90DailyHistory", {});
+
+  history[today] = {
+    water: Number(data.water) || 0,
+    habitsCompleted: data.habits.filter(h => h.done).length
+  };
+
+  localStorage.setItem(
+    "levelUp90DailyHistory",
+    JSON.stringify(history)
+  );
 }
 
 function recordHabitDay() {
