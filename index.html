@@ -894,11 +894,13 @@ function closeDailyChallenges() {
 }
 function renderDailyChallenges() {
   const data = getChallengeData();
-  const challenges = [
-    {name:"📚 Complete one study session",xp:20},
-    {name:"🎯 Complete one goal",xp:30},
-    {name:"💧 Track one glass of water",xp:10}
-  ];
+  const rewards = getChallengeRewards();
+
+const challenges = [
+  {name:"📚 Complete one study session",xp:rewards[0]},
+  {name:"🎯 Complete one goal",xp:rewards[1]},
+  {name:"💧 Track one glass of water",xp:rewards[2]}
+];
   const count = data.completed.length;
   const list = document.getElementById("dailyChallengesList");
   list.innerHTML = `<div class="module"><h3>🏆 DAILY PROGRESS</h3><h2>${count}/3 COMPLETED</h2><p>${count===3?"🎉 ALL CHALLENGES COMPLETED!":"Keep going! You're making progress."}</p></div>`;
