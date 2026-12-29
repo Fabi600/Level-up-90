@@ -583,6 +583,40 @@ function closeLeaderboard() {
   closeSection("leaderboardSection");
   showSection("achievementsSection");
 }
+  function updateWeeklyReport() {
+  const history = readJSON("levelUp90DailyHistory", {});
+  const habitDays = readJSON("levelUp90HabitDays", []);
+  const sessions = readJSON("levelUp90Study", []);
+  const rewards = readJSON("levelUp90DailyRewards", []);
+
+  const last7Days = [];
+
+  for (let i = 6; i >= 0; i--) {
+    const date = new Date();
+    date.setDate(date.getDate() - i);
+    last7Days.push(date.toLocaleDateString());
+  }
+
+  const weeklyHabits = last7Days.reduce((total, day) =>
+    total + (Number(history[day]?.habitsCompleted) || 0), 0);
+
+  const weeklyWater = last7Days.reduce((total, day) =>
+    total + (Number(history[day]?.water) || 0), 0);
+
+  const weeklyStudy = sessions.filter(session =>
+    last7Days.includes(session.date)
+  ).length;
+
+  const weeklyXP =
+    habitDays.filter(day => last7Days.includes(day)).length * 10 +
+    weeklyStudy * 20 +
+    rewards.filter(day => last7Days.includes(day)).length * 5;
+
+  document.getElementById("weeklyXP").textContent = weeklyXP + " XP";
+  document.getElementById("weeklyHabits").textContent = weeklyHabits;
+  document.getElementById("weeklyStudy").textContent = weeklyStudy;
+  document.getElementById("weeklyWater").textContent = weeklyWater;
+  }
 function claimDailyReward() {
   const rewards = readJSON("levelUp90DailyRewards", []);
   if (rewards.includes(today)) { alert("You have already claimed today's reward!"); return; }
