@@ -626,6 +626,23 @@ function closeLeaderboard() {
   const weeklyScore = Math.round(
     ((habitScore + studyScore + rewardScore) / 3) * 100
   );
+    const weeklyChampions = readJSON("levelUp90WeeklyChampions", []);
+
+const weekStart = new Date();
+weekStart.setDate(
+  weekStart.getDate() - ((weekStart.getDay() + 6) % 7)
+);
+
+const weekKey = weekStart.toLocaleDateString();
+
+if (weeklyScore >= 100 && !weeklyChampions.includes(weekKey)) {
+  weeklyChampions.push(weekKey);
+
+  localStorage.setItem(
+    "levelUp90WeeklyChampions",
+    JSON.stringify(weeklyChampions)
+  );
+      }
 
   document.getElementById("weeklyXP").textContent = weeklyXP + " XP";
   document.getElementById("weeklyHabits").textContent = weeklyHabits;
