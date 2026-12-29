@@ -195,6 +195,9 @@ function readJSON(key, fallback) {
 }
 
 function loadData() {
+  if (!localStorage.getItem("levelUp90StartDate")) {
+  localStorage.setItem("levelUp90StartDate", "2026-12-28");
+  }
   let data = readJSON("levelUp90", {});
   if (!data || typeof data !== "object") data = {};
 
