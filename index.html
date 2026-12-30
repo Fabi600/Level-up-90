@@ -765,6 +765,10 @@ function closeLeaderboard() {
   const habitDays = readJSON("levelUp90HabitDays", []);
   const sessions = readJSON("levelUp90Study", []);
   const rewards = readJSON("levelUp90DailyRewards", []);
+  const challengeHistory = readJSON(
+  "levelUp90ChallengeXPHistory",
+  {}
+);
 
   const last7Days = [];
 
