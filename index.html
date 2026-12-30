@@ -907,10 +907,36 @@ function renderDailyChallenges() {
   const rewards = getChallengeRewards();
   const count = data.completed.length;
 
+const appData = loadData();
+const todayGoals = appData.goals.filter(
+  goal => goal.date === today
+);
+
+const studyDone = readJSON("levelUp90Study", [])
+  .some(session => session.date === today);
+
+const goalDone = todayGoals.some(goal => goal.done);
+const waterDone = appData.water >= 1;
+
 const challenges = [
-  {name:"📚 Complete one study session",xp:rewards[0]},
-  {name:"🎯 Complete one goal",xp:rewards[1]},
-  {name:"💧 Track one glass of water",xp:rewards[2]}
+  {
+    name: studyDone
+      ? "📚 Study session recorded"
+      : "📚 Complete one study session",
+    xp: rewards[0]
+  },
+  {
+    name: goalDone
+      ? "🎯 Today's goal completed"
+      : "🎯 Complete one goal for today",
+    xp: rewards[1]
+  },
+  {
+    name: waterDone
+      ? "💧 Water tracked today"
+      : "💧 Track one glass of water",
+    xp: rewards[2]
+  }
 ];
   const difficulty = getChallengeDifficulty();
   const list = document.getElementById("dailyChallengesList");
