@@ -850,6 +850,21 @@ if (weeklyScore >= 100) {
   weeklyChampion.textContent = "🔒 Weekly Champion: " + weeklyChampions.length + " wins earned. Reach 100% to unlock!";
 }
   }
+  function addChallengeXP(amount) {
+  const total = Number(
+    localStorage.getItem("levelUp90ChallengeXP") || 0
+  ) + amount;
+
+  localStorage.setItem("levelUp90ChallengeXP", String(total));
+
+  const history = readJSON("levelUp90ChallengeXPHistory", {});
+  history[today] = (Number(history[today]) || 0) + amount;
+
+  localStorage.setItem(
+    "levelUp90ChallengeXPHistory",
+    JSON.stringify(history)
+  );
+                                                 }
 function claimDailyReward() {
   const rewards = readJSON("levelUp90DailyRewards", []);
   if (rewards.includes(today)) { alert("You have already claimed today's reward!"); return; }
