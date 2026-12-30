@@ -1045,7 +1045,7 @@ function claimChallengeBonus() {
   data.bonusClaimed = true;
   localStorage.setItem("levelUp90Challenges",JSON.stringify(data));
   const total = Number(localStorage.getItem("levelUp90ChallengeXP") || 0) + 50;
-  localStorage.setItem("levelUp90ChallengeXP",String(total));
+  addChallengeXP(50);
   alert("DAILY BONUS CLAIMED! +50 XP");
   renderDailyChallenges();
   updateProfile();
