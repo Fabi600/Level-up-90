@@ -506,6 +506,10 @@ function renderGoals(data) {
     checkbox.setAttribute("aria-label", "Complete goal " + goal.name);
     checkbox.addEventListener("change", () => {
       const latest = loadData();
+const actualIndex = latest.goals.findIndex(g =>
+  g.name === goal.name && g.date === goal.date
+);
+if (actualIndex === -1) return;
       if (!latest.goals[index]) return;
       latest.goals[index].done = checkbox.checked;
       saveData(latest);
