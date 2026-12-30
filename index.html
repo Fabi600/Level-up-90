@@ -905,7 +905,7 @@ function closeDailyChallenges() {
 function renderDailyChallenges() {
   const data = getChallengeData();
   const rewards = getChallengeRewards();
-  const count = data.completed.length;
+  let count = data.completed.length;
 
 const appData = loadData();
 const todayGoals = appData.goals.filter(
