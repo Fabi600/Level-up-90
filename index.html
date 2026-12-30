@@ -511,7 +511,7 @@ const actualIndex = latest.goals.findIndex(g =>
 );
 if (actualIndex === -1) return;
       if (!latest.goals[index]) return;
-      latest.goals[index].done = checkbox.checked;
+      latest.goals[actualIndex].done = checkbox.checked;
       saveData(latest);
       render();
       updateAchievements();
