@@ -482,7 +482,11 @@ function addGoal() {
   const name = input.value.trim();
   if (!name) { alert("Please enter a goal."); return; }
   const data = loadData();
-  data.goals.push({name,done:false});
+  data.goals.push({
+  name,
+  done: false,
+  date: new Date().toLocaleDateString()
+});
   saveData(data);
   input.value = "";
   render();
