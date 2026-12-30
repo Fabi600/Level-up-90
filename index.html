@@ -495,7 +495,9 @@ function addGoal() {
 function renderGoals(data) {
   const list = document.getElementById("goalList");
   list.innerHTML = "";
-  data.goals.forEach((goal, index) => {
+  data.goals
+  .filter(goal => goal.date === new Date().toLocaleDateString())
+  .forEach((goal, index) => {
     const item = document.createElement("div");
     item.className = "habit" + (goal.done ? " done" : "");
     const checkbox = document.createElement("input");
