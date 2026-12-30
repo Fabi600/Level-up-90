@@ -950,7 +950,10 @@ const challenges = [
     const reward = document.createElement("p");
     reward.textContent = "Reward: " + challenge.xp + " XP";
     const button = document.createElement("button");
-    const done = data.completed.includes(index);
+    const done = data.completed.includes(index) ||
+  (index === 0 && studyDone) ||
+  (index === 1 && goalDone) ||
+  (index === 2 && waterDone);
     button.textContent = done ? "🏅 COMPLETED" : "COMPLETE CHALLENGE";
     button.disabled = done;
     button.addEventListener("click",() => completeDailyChallenge(index));
