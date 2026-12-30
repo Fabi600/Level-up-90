@@ -789,10 +789,11 @@ function closeLeaderboard() {
   ).length;
 
   const weeklyXP =
-    habitDays.filter(day => last7Days.includes(day)).length * 10 +
-    weeklyStudy * 20 +
-    rewards.filter(day => last7Days.includes(day)).length * 5;
-
+  habitDays.filter(day => last7Days.includes(day)).length * 10 +
+  weeklyStudy * 20 +
+  rewards.filter(day => last7Days.includes(day)).length * 5 +
+  last7Days.reduce((total, day) =>
+    total + (Number(challengeHistory[day]) || 0), 0);
   const habitScore = Math.min(
     habitDays.filter(day => last7Days.includes(day)).length / 7, 1
   );
