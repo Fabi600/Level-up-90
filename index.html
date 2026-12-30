@@ -1033,7 +1033,7 @@ function completeDailyChallenge(index) {
   data.completed.push(index);
   localStorage.setItem("levelUp90Challenges",JSON.stringify(data));
   const total = Number(localStorage.getItem("levelUp90ChallengeXP") || 0) + xpRewards[index];
-  localStorage.setItem("levelUp90ChallengeXP",String(total));
+  addChallengeXP(xpRewards[index]);
   alert("Challenge completed! +" + xpRewards[index] + " XP");
   renderDailyChallenges();
   updateProfile();
