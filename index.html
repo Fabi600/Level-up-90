@@ -925,10 +925,11 @@ function closeDailyChallenges() {
   showSection("leaderboardSection");
 }
   
+
 function getPersonalisedChallengeFocus() {
-  const history = readJSON("levelUp90DailyHistory", {});
   const sessions = readJSON("levelUp90Study", []);
-  const habitDays = readJSON("levelUp90HabitDays", []);
+  const history = readJSON("levelUp90DailyHistory", {});
+  const data = loadData();
 
   const last7Days = [];
 
@@ -944,9 +945,11 @@ function getPersonalisedChallengeFocus() {
       .map(session => session.date)
   ).size;
 
-  const habitCount = habitDays.filter(
-    day => last7Days.includes(day)
-  ).length;
+  const goalDays = new Set(
+    data.goals
+      .filter(goal => goal.done && last7Days.includes(goal.date))
+      .map(goal => goal.date)
+  ).size;
 
   const waterDays = last7Days.filter(
     day => Number(history[day]?.water) > 0
@@ -954,7 +957,7 @@ function getPersonalisedChallengeFocus() {
 
   const scores = [
     { key: "study", score: studyDays },
-    { key: "habits", score: habitCount },
+    { key: "goals", score: goalDays },
     { key: "water", score: waterDays }
   ];
 
@@ -963,15 +966,16 @@ function getPersonalisedChallengeFocus() {
   const focus = scores[0];
 
   if (focus.key === "study") {
-    return "📚 STUDY FOCUS — Build your study consistency this week.";
+    return "📚 STUDY FOCUS";
   }
 
-  if (focus.key === "habits") {
-    return "🔥 HABIT FOCUS — Work on completing your daily habits.";
+  if (focus.key === "goals") {
+    return "🎯 GOAL FOCUS";
   }
 
-  return "💧 WATER FOCUS — Remember to track your water regularly.";
+  return "💧 WATER FOCUS";
     }
+    
   
 function renderDailyChallenges() {
   const data = getChallengeData();
