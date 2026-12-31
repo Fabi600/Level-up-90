@@ -931,8 +931,7 @@ const weakest = [...improvements].sort(
     return `📈 ${best.name} improved by ${best.change} day(s) compared with last week!`;
   }
 
-  return "🔥 Keep building consistency. Your next improvement starts today!";
-                 }
+  return `🔥 Keep building consistency. Your weakest area this week is ${weakest.name} (${weakest.current}/7 days).`;
 
   function addChallengeXP(amount) {
   const total = Number(
