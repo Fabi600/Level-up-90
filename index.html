@@ -855,6 +855,76 @@ if (weeklyScore >= 100) {
   weeklyChampion.textContent = "🔒 Weekly Champion: " + weeklyChampions.length + " wins earned. Reach 100% to unlock!";
 }
   }
+  
+  function getWeeklyImprovementMessage() {
+  const sessions = readJSON("levelUp90Study", []);
+  const history = readJSON("levelUp90DailyHistory", {});
+  const data = loadData();
+
+  const currentDays = [];
+  const previousDays = [];
+
+  for (let i = 13; i >= 0; i--) {
+    const date = new Date();
+    date.setDate(date.getDate() - i);
+
+    if (i <= 6) {
+      currentDays.push(date.toLocaleDateString());
+    } else {
+      previousDays.push(date.toLocaleDateString());
+    }
+  }
+
+  function countStudy(days) {
+    return new Set(
+      sessions
+        .filter(s => days.includes(s.date))
+        .map(s => s.date)
+    ).size;
+  }
+
+  function countGoals(days) {
+    return new Set(
+      data.goals
+        .filter(g => g.done && days.includes(g.date))
+        .map(g => g.date)
+    ).size;
+  }
+
+  function countWater(days) {
+    return days.filter(
+      day => Number(history[day]?.water) > 0
+    ).length;
+  }
+
+  const improvements = [
+    {
+      name: "Study",
+      change: countStudy(currentDays) -
+        countStudy(previousDays)
+    },
+    {
+      name: "Goals",
+      change: countGoals(currentDays) -
+        countGoals(previousDays)
+    },
+    {
+      name: "Water",
+      change: countWater(currentDays) -
+        countWater(previousDays)
+    }
+  ];
+
+  improvements.sort((a, b) => b.change - a.change);
+
+  const best = improvements[0];
+
+  if (best.change > 0) {
+    return `📈 ${best.name} improved by ${best.change} day(s) compared with last week!`;
+  }
+
+  return "🔥 Keep building consistency. Your next improvement starts today!";
+                 }
 
   function addChallengeXP(amount) {
   const total = Number(
