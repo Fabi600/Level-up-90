@@ -1039,8 +1039,13 @@ if (autoXP > 0) {
   const difficulty = getChallengeDifficulty();
   const personalFocus = getPersonalisedChallengeFocus();
   const list = document.getElementById("dailyChallengesList");
-  list.innerHTML = `<div class="module"><h3>🏆 DAILY PROGRESS</h3><h2>${count}/3 COMPLETED</h2><p>⚡ DIFFICULTY: ${difficulty}</p><p>${count===3?"🎉 ALL CHALLENGES COMPLETED!":"Keep going! You're making progress."}</p></div>`;
-  <p>${personalFocus}</p>
+  list.innerHTML = `<div class="module">
+<h3>🏆 DAILY PROGRESS</h3>
+<h2>${count}/3 COMPLETED</h2>
+<p>⚡ DIFFICULTY: ${difficulty}</p>
+<p>${personalFocus}</p>
+<p>${count===3?"🎉 ALL CHALLENGES COMPLETED!":"Keep going! You're making progress."}</p>
+</div>`;
   challenges.forEach((challenge,index) => {
     const item = document.createElement("div");
     item.className = "module";
