@@ -989,6 +989,8 @@ const studyDone = readJSON("levelUp90Study", [])
 const goalDone = todayGoals.some(goal => goal.done);
 const waterDone = appData.water >= 1;
 
+  const personalFocus = getPersonalisedChallengeFocus();
+  
 const challenges = [
   {
     name: studyDone
