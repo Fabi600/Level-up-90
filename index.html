@@ -1015,6 +1015,9 @@ const challenges = [
     xp: rewards[2]
   }
 ];
+  const priorityIndex =
+  personalFocus.includes("STUDY") ? 0 :
+  personalFocus.includes("GOAL") ? 1 : 2;
   count = challenges.filter((challenge, index) =>
   data.completed.includes(index) ||
   (index === 0 && studyDone) ||
