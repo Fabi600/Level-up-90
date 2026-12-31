@@ -927,6 +927,9 @@ const weakest = [...improvements].sort(
   (a, b) => a.current - b.current
 )[0];
 
+    document.getElementById("weeklyWeakestArea").textContent =
+  `${weakest.name} — ${weakest.current}/7 active days this week.`;
+
   if (best.change > 0) {
     return `📈 ${best.name} improved by ${best.change} day(s) compared with last week!`;
   }
