@@ -966,7 +966,7 @@ function getPersonalisedChallengeFocus() {
   const focus = scores[0];
 
   if (focus.key === "study") {
-    return "📚 STUDY FOCUS";
+    return `📚 STUDY FOCUS — You studied on ${studyDays} of the last 7 days.`;
   }
 
   if (focus.key === "goals") {
