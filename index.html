@@ -927,6 +927,15 @@ const weakest = [...improvements].sort(
   (a, b) => a.current - b.current
 )[0];
 
+    const action = {
+  Study: "📚 Complete at least one focused study session each day.",
+  Goals: "🎯 Set one realistic daily goal and work towards completing it.",
+  Water: "💧 Remember to track your water regularly throughout the day."
+};
+
+document.getElementById("weeklyActionPlan").textContent =
+  action[weakest.name];
+
     document.getElementById("weeklyWeakestArea").textContent =
   `${weakest.name} — ${weakest.current}/7 active days this week.`;
 
