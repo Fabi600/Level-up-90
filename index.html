@@ -1057,6 +1057,10 @@ if (autoXP > 0) {
     item.style.marginTop = "10px";
     const heading = document.createElement("h3");
     heading.textContent = challenge.name;
+    if (index === priorityIndex) {
+  item.style.border = "2px solid gold";
+  heading.textContent = "⭐ PRIORITY: " + challenge.name;
+    }
     const reward = document.createElement("p");
     reward.textContent = "Reward: " + challenge.xp + " XP";
     const button = document.createElement("button");
