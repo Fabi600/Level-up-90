@@ -923,6 +923,10 @@ if (weeklyScore >= 100) {
 
   const best = improvements[0];
 
+const weakest = [...improvements].sort(
+  (a, b) => a.current - b.current
+)[0];
+
   if (best.change > 0) {
     return `📈 ${best.name} improved by ${best.change} day(s) compared with last week!`;
   }
