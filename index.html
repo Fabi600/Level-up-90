@@ -963,7 +963,13 @@ function getPersonalisedChallengeFocus() {
 
   scores.sort((a, b) => a.score - b.score);
 
-  const focus = scores[0];
+  const lowestScore = scores[0].score;
+const tiedScores = scores.filter(
+  item => item.score === lowestScore
+);
+const focus = tiedScores[
+  new Date().getDate() % tiedScores.length
+];
 
   if (focus.key === "study") {
     return `📚 STUDY FOCUS — You studied on ${studyDays} of the last 7 days.`;
