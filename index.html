@@ -924,6 +924,55 @@ function closeDailyChallenges() {
   closeSection("dailyChallengesSection");
   showSection("leaderboardSection");
 }
+  
+function getPersonalisedChallengeFocus() {
+  const history = readJSON("levelUp90DailyHistory", {});
+  const sessions = readJSON("levelUp90Study", []);
+  const habitDays = readJSON("levelUp90HabitDays", []);
+
+  const last7Days = [];
+
+  for (let i = 6; i >= 0; i--) {
+    const date = new Date();
+    date.setDate(date.getDate() - i);
+    last7Days.push(date.toLocaleDateString());
+  }
+
+  const studyDays = new Set(
+    sessions
+      .filter(session => last7Days.includes(session.date))
+      .map(session => session.date)
+  ).size;
+
+  const habitCount = habitDays.filter(
+    day => last7Days.includes(day)
+  ).length;
+
+  const waterDays = last7Days.filter(
+    day => Number(history[day]?.water) > 0
+  ).length;
+
+  const scores = [
+    { key: "study", score: studyDays },
+    { key: "habits", score: habitCount },
+    { key: "water", score: waterDays }
+  ];
+
+  scores.sort((a, b) => a.score - b.score);
+
+  const focus = scores[0];
+
+  if (focus.key === "study") {
+    return "📚 STUDY FOCUS — Build your study consistency this week.";
+  }
+
+  if (focus.key === "habits") {
+    return "🔥 HABIT FOCUS — Work on completing your daily habits.";
+  }
+
+  return "💧 WATER FOCUS — Remember to track your water regularly.";
+    }
+  
 function renderDailyChallenges() {
   const data = getChallengeData();
   const rewards = getChallengeRewards();
