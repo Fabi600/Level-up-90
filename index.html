@@ -846,7 +846,8 @@ if (weeklyScore >= 100 && !weeklyChampions.includes(weekKey)) {
     message = "Good progress! Keep showing up.";
   }
 
-  document.getElementById("weeklyMessage").textContent = message;
+  document.getElementById("weeklyMessage").textContent =
+  message + " " + getWeeklyImprovementMessage();
   const weeklyChampion = document.getElementById("weeklyChampion");
 
 if (weeklyScore >= 100) {
