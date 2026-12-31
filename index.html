@@ -899,22 +899,25 @@ if (weeklyScore >= 100) {
   }
 
   const improvements = [
-    {
-      name: "Study",
-      change: countStudy(currentDays) -
-        countStudy(previousDays)
-    },
-    {
-      name: "Goals",
-      change: countGoals(currentDays) -
-        countGoals(previousDays)
-    },
-    {
-      name: "Water",
-      change: countWater(currentDays) -
-        countWater(previousDays)
-    }
-  ];
+  {
+    name: "Study",
+    current: countStudy(currentDays),
+    change: countStudy(currentDays) -
+      countStudy(previousDays)
+  },
+  {
+    name: "Goals",
+    current: countGoals(currentDays),
+    change: countGoals(currentDays) -
+      countGoals(previousDays)
+  },
+  {
+    name: "Water",
+    current: countWater(currentDays),
+    change: countWater(currentDays) -
+      countWater(previousDays)
+  }
+];
 
   improvements.sort((a, b) => b.change - a.change);
 
