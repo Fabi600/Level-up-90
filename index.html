@@ -990,8 +990,15 @@ if (progress >= 100 && !weeklyHistory[weekKey]) {
     const achievedCount = Object.values(weeklyHistory)
   .filter(record => record.achieved).length;
 
+const achievedRecords = Object.entries(weeklyHistory)
+  .filter(([date, record]) => record.achieved);
+
 document.getElementById("weeklyTargetHistory").textContent =
-  `🏆 Weekly targets achieved: ${achievedCount}`;
+  achievedRecords.length
+    ? achievedRecords.map(([date, record]) =>
+        `🏆 ${record.area} — ${date}`
+      ).join(" | ")
+    : "No weekly targets achieved yet.";
     
   if (best.change > 0) {
     return `📈 ${best.name} improved by ${best.change} day(s) compared with last week!`;
