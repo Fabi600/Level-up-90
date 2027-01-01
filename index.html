@@ -986,6 +986,12 @@ if (progress >= 100 && !weeklyHistory[weekKey]) {
     JSON.stringify(weeklyHistory)
   );
         }
+
+    const achievedCount = Object.values(weeklyHistory)
+  .filter(record => record.achieved).length;
+
+document.getElementById("weeklyTargetHistory").textContent =
+  `🏆 Weekly targets achieved: ${achievedCount}`;
     
   if (best.change > 0) {
     return `📈 ${best.name} improved by ${best.change} day(s) compared with last week!`;
