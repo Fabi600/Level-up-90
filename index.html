@@ -952,6 +952,13 @@ const progress = Math.min(
 document.getElementById("weeklyTargetProgress").style.width =
   progress + "%";
 
+    const progressBar =
+  document.getElementById("weeklyTargetProgress");
+
+progressBar.style.backgroundColor =
+  progress < 40 ? "#e53935" :
+  progress < 80 ? "#d4af37" : "#2e7d32";
+
 document.getElementById("weeklyTargetText").textContent =
   `${weakest.current}/${target} days completed (${progress}%)`;
 
