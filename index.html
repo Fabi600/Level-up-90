@@ -939,16 +939,21 @@ const weakest = [...improvements].sort(
   Water: 7
 };
 
-document.getElementById("weeklyActionPlan").textContent +=
+document.getElementById("weeklyActionPlan").textContent =
+  action[weakest.name] +
   ` Weekly target: ${weeklyTarget[weakest.name]} active days.`;
 
-document.getElementById("weeklyActionPlan").textContent =
-document.getElementById("weeklyActionPlan").textContent +=
-` Weekly target: ${weeklyTarget[weakest.name]} active days.`;
-  action[weakest.name];
+const target = weeklyTarget[weakest.name];
+const progress = Math.min(
+  100,
+  Math.round((weakest.current / target) * 100)
+);
 
-    document.getElementById("weeklyWeakestArea").textContent =
-  `${weakest.name} — ${weakest.current}/7 active days this week.`;
+document.getElementById("weeklyTargetProgress").style.width =
+  progress + "%";
+
+document.getElementById("weeklyTargetText").textContent =
+  `${weakest.current}/${target} days completed (${progress}%)`;
 
   if (best.change > 0) {
     return `📈 ${best.name} improved by ${best.change} day(s) compared with last week!`;
