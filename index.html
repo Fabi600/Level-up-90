@@ -933,6 +933,15 @@ const weakest = [...improvements].sort(
   Water: "💧 Remember to track your water regularly throughout the day."
 };
 
+    const weeklyTarget = {
+  Study: 5,
+  Goals: 5,
+  Water: 7
+};
+
+document.getElementById("weeklyActionPlan").textContent +=
+  ` Weekly target: ${weeklyTarget[weakest.name]} active days.`;
+
 document.getElementById("weeklyActionPlan").textContent =
   action[weakest.name];
 
