@@ -960,11 +960,17 @@ progressBar.style.backgroundColor =
   progress < 80 ? "#d4af37" : "#2e7d32";
 
 document.getElementById("weeklyTargetText").textContent =
-  if (progress >= 100) {
+  `${weakest.current}/${target} days completed (${progress}%)`;
+
+if (progress >= 100) {
   document.getElementById("weeklyTargetText").textContent =
     "🏆 WEEKLY TARGET ACHIEVED! Excellent consistency!";
 }
-    const weeklyHistory = readJSON("levelUp90WeeklyTargetHistory", {});
+
+const weeklyHistory = readJSON(
+  "levelUp90WeeklyTargetHistory",
+  {}
+);
 
 const weekKey = new Date().toISOString().slice(0, 10);
 
@@ -979,9 +985,8 @@ if (progress >= 100 && !weeklyHistory[weekKey]) {
     "levelUp90WeeklyTargetHistory",
     JSON.stringify(weeklyHistory)
   );
-}
-  `${weakest.current}/${target} days completed (${progress}%)`;
-
+        }
+    
   if (best.change > 0) {
     return `📈 ${best.name} improved by ${best.change} day(s) compared with last week!`;
   }
