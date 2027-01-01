@@ -964,6 +964,22 @@ document.getElementById("weeklyTargetText").textContent =
   document.getElementById("weeklyTargetText").textContent =
     "🏆 WEEKLY TARGET ACHIEVED! Excellent consistency!";
 }
+    const weeklyHistory = readJSON("levelUp90WeeklyTargetHistory", {});
+
+const weekKey = new Date().toISOString().slice(0, 10);
+
+if (progress >= 100 && !weeklyHistory[weekKey]) {
+  weeklyHistory[weekKey] = {
+    area: weakest.name,
+    target: target,
+    achieved: true
+  };
+
+  localStorage.setItem(
+    "levelUp90WeeklyTargetHistory",
+    JSON.stringify(weeklyHistory)
+  );
+}
   `${weakest.current}/${target} days completed (${progress}%)`;
 
   if (best.change > 0) {
