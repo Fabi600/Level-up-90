@@ -982,10 +982,11 @@ const weekKey =
   String(monday.getDate()).padStart(2, "0");
 if (progress >= 100 && !weeklyHistory[weekKey]) {
   weeklyHistory[weekKey] = {
-    area: weakest.name,
-    target: target,
-    achieved: true
-  };
+  area: weakest.name,
+  target: target,
+  achieved: true,
+  completedOn: new Date().toLocaleDateString()
+};
 
   localStorage.setItem(
     "levelUp90WeeklyTargetHistory",
