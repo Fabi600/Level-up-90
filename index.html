@@ -399,7 +399,7 @@ function render() {
 time.textContent = habit.time || "No time set";
 time.className = "habit-time";
     name.textContent = habit.name;
-    item.append(checkbox, name);
+    item.append(checkbox, time, name);
     habitList.appendChild(item);
   });
 
