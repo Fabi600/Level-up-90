@@ -813,6 +813,9 @@ const previousXP =
   previous7Days.reduce((total, day) =>
     total + (Number(challengeHistory[day]) || 0), 0);
     const xpDifference = weeklyXP - previousXP;
+    const xpPercentage = previousXP > 0
+  ? Math.round((xpDifference / previousXP) * 100)
+  : weeklyXP > 0 ? 100 : 0;
 
 const xpComparison =
   xpDifference > 0
