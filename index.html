@@ -419,14 +419,36 @@ function render() {
 
 function addHabit() {
   const input = document.getElementById("habitInput");
+  const timeInput = document.getElementById("habitTime");
+
   const name = input.value.trim();
-  if (!name) { alert("Please enter a habit."); return; }
+  const time = timeInput.value;
+
+  if (!name) {
+    alert("Please enter a habit.");
+    return;
+  }
+
+  if (!time) {
+    alert("Please choose a time.");
+    return;
+  }
+
   const data = loadData();
-  data.habits.push({name, done:false});
+
+  data.habits.push({
+    name: name,
+    time: time,
+    done: false
+  });
+
   saveData(data);
+
   input.value = "";
+  timeInput.value = "";
+
   render();
-}
+    }
 
 function toggleHabit(index) {
   const data = loadData();
