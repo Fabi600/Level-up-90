@@ -812,6 +812,14 @@ const previousXP =
   rewards.filter(day => previous7Days.includes(day)).length * 5 +
   previous7Days.reduce((total, day) =>
     total + (Number(challengeHistory[day]) || 0), 0);
+    const xpDifference = weeklyXP - previousXP;
+
+const xpComparison =
+  xpDifference > 0
+    ? `📈 Up ${xpDifference} XP compared with last week!`
+    : xpDifference < 0
+      ? `📉 Down ${Math.abs(xpDifference)} XP compared with last week.`
+      : "➡️ Same XP as last week.";
   const habitScore = Math.min(
     habitDays.filter(day => last7Days.includes(day)).length / 7, 1
   );
