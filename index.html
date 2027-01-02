@@ -418,7 +418,20 @@ editButton.addEventListener("click", () => {
   render();
 });
 
-item.append(checkbox, time, name, editButton);
+const deleteButton = document.createElement("button");
+deleteButton.textContent = "Delete";
+
+deleteButton.addEventListener("click", () => {
+  if (!confirm("Delete this task?")) return;
+
+  const updated = loadData();
+  updated.habits.splice(index, 1);
+
+  saveData(updated);
+  render();
+});
+
+item.append(checkbox, time, name, editButton, deleteButton);
     habitList.appendChild(item);
   });
 
