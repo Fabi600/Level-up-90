@@ -1004,7 +1004,7 @@ document.getElementById("weeklyTargetHistory").textContent =
   `🏆 Total achieved: ${achievedCount}\n` +
   (achievedRecords.length
     ? achievedRecords.map(([date, record]) =>
-        `${record.area} — ${date}`
+        `${record.area} — ${record.completedOn}`
       ).join(" | ")
     : "No weekly targets achieved yet.");
     
