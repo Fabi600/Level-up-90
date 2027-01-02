@@ -400,7 +400,25 @@ function render() {
 time.textContent = habit.time || "No time set";
 time.className = "habit-time";
     name.textContent = habit.name;
-    item.append(checkbox, time, name);
+    const editButton = document.createElement("button");
+editButton.textContent = "Edit";
+
+editButton.addEventListener("click", () => {
+  const newName = prompt("Edit task name:", habit.name);
+  if (newName === null) return;
+
+  const newTime = prompt("Edit task time (HH:MM):", habit.time || "");
+  if (newTime === null) return;
+
+  const updated = loadData();
+  updated.habits[index].name = newName.trim() || habit.name;
+  updated.habits[index].time = newTime;
+
+  saveData(updated);
+  render();
+});
+
+item.append(checkbox, time, name, editButton);
     habitList.appendChild(item);
   });
 
