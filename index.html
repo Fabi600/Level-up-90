@@ -395,6 +395,9 @@ function render() {
     checkbox.setAttribute("aria-label", "Complete " + habit.name);
     checkbox.addEventListener("change", () => toggleHabit(index));
     const name = document.createElement("span");
+    const time = document.createElement("span");
+time.textContent = habit.time || "No time set";
+time.className = "habit-time";
     name.textContent = habit.name;
     item.append(checkbox, name);
     habitList.appendChild(item);
