@@ -404,6 +404,14 @@ time.className = "habit-time";
     habitList.appendChild(item);
   });
 
+  const completedHabits = data.habits.filter(habit => habit.done).length;
+const totalHabits = data.habits.length;
+const percentage = totalHabits
+  ? Math.round((completedHabits / totalHabits) * 100)
+  : 0;
+
+document.getElementById("habitProgress").textContent =
+  `Daily completion: ${percentage}%`;
   const mealList = document.getElementById("mealList");
   mealList.innerHTML = "";
   data.meals.forEach(meal => {
