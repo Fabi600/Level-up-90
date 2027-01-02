@@ -972,6 +972,9 @@ const weakest = [...improvements].sort(
   Water: 7
 };
 
+  document.getElementById("weeklyWeakestArea").textContent =
+  `${weakest.name} — ${weakest.current}/7 active days this week.`;
+
 document.getElementById("weeklyActionPlan").textContent =
   action[weakest.name];
 
