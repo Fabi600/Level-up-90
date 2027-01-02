@@ -261,7 +261,7 @@ function loadData() {
     data = {
       date: today,
       habits: Array.isArray(data.habits) && data.habits.length
-        ? data.habits.map(h => ({name: String(h.name || "Habit"), done: false}))
+        ? data.habits.map(h => ({{name: String(h.name || "Habit"), time: h.time || "", done: false}))
         : [
             {name:"Study and learn",done:false},
             {name:"Exercise or move",done:false},
