@@ -802,6 +802,16 @@ for (let i = 13; i >= 7; i--) {
   rewards.filter(day => last7Days.includes(day)).length * 5 +
   last7Days.reduce((total, day) =>
     total + (Number(challengeHistory[day]) || 0), 0);
+    const previousStudy = sessions.filter(session =>
+  previous7Days.includes(session.date)
+).length;
+
+const previousXP =
+  habitDays.filter(day => previous7Days.includes(day)).length * 10 +
+  previousStudy * 20 +
+  rewards.filter(day => previous7Days.includes(day)).length * 5 +
+  previous7Days.reduce((total, day) =>
+    total + (Number(challengeHistory[day]) || 0), 0);
   const habitScore = Math.min(
     habitDays.filter(day => last7Days.includes(day)).length / 7, 1
   );
