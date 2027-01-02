@@ -972,8 +972,14 @@ const weeklyHistory = readJSON(
   {}
 );
 
-const weekKey = new Date().toISOString().slice(0, 10);
+const today = new Date();
+const monday = new Date(today);
+monday.setDate(today.getDate() - (today.getDay() + 6) % 7);
 
+const weekKey =
+  monday.getFullYear() + "-" +
+  String(monday.getMonth() + 1).padStart(2, "0") + "-" +
+  String(monday.getDate()).padStart(2, "0");
 if (progress >= 100 && !weeklyHistory[weekKey]) {
   weeklyHistory[weekKey] = {
     area: weakest.name,
