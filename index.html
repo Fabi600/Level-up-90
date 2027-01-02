@@ -819,7 +819,7 @@ const previousXP =
 
 const xpComparison =
   xpDifference > 0
-    ? `📈 Up ${xpDifference} XP compared with last week!`
+    ? `📈 Up ${xpDifference} XP (${xpPercentage}% growth) compared with last week!`
     : xpDifference < 0
       ? `📉 Down ${Math.abs(xpDifference)} XP compared with last week.`
       : "➡️ Same XP as last week.";
