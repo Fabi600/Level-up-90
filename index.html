@@ -873,7 +873,9 @@ if (weeklyScore >= 100 && !weeklyChampions.includes(weekKey)) {
   }
 
   document.getElementById("weeklyMessage").textContent =
-  message + " " + getWeeklyImprovementMessage();
+  message + " " +
+  getWeeklyImprovementMessage() + " " +
+  xpComparison;
   const weeklyChampion = document.getElementById("weeklyChampion");
 
 if (weeklyScore >= 100) {
