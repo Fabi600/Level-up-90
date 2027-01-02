@@ -973,8 +973,7 @@ const weakest = [...improvements].sort(
 };
 
 document.getElementById("weeklyActionPlan").textContent =
-  action[weakest.name] +
-  ` Weekly target: ${weeklyTarget[weakest.name]} active days.`;
+  action[weakest.name];
 
 const target = weeklyTarget[weakest.name];
 const progress = Math.min(
